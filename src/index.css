@@ -364,12 +364,6 @@ img { max-width: 100%; }
 .badge__img--vide { background: var(--sand); }
 .badge__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
 
-/* Placeholder photos */
-.placeholder { text-align: center; }
-.placeholder__texte { color: var(--muted); font-size: 1.1rem; }
-.placeholder__grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 2.5rem 0; }
-.placeholder__grille span { aspect-ratio: 1; border-radius: 12px; background: linear-gradient(110deg, var(--sand) 40%, #f7f1e8 50%, var(--sand) 60%) 0 0 / 300% 100%; animation: shimmer 2.4s linear infinite; }
-@keyframes shimmer { to { background-position: -150% 0; } }
 
 /* Photo de la mairie (polaroid) */
 .intro-bloc { display: flex; align-items: center; justify-content: center; gap: clamp(2rem, 5vw, 4rem); }
@@ -385,4 +379,63 @@ img { max-width: 100%; }
   .intro-bloc { flex-direction: column; }
   .intro-bloc:has(.polaroid) .intro { text-align: center; }
   .polaroid { width: min(340px, 90%); }
+}
+
+/* Collage « Nous deux » */
+.collage { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem 0; padding: 2rem 0 1rem; }
+.collage__item {
+  width: clamp(170px, 24vw, 260px); margin: 0 -.6rem; padding: .7rem .7rem 0; background: #fff; border: 0; cursor: zoom-in;
+  box-shadow: 0 10px 28px rgba(47, 43, 39, .16); transform: rotate(var(--r)); transition: transform .3s, box-shadow .3s;
+  display: flex; flex-direction: column; animation: collage-in .6s var(--d) ease-out both; position: relative;
+}
+.collage__item:nth-child(3n + 2) { margin-top: 1.5rem; }
+.collage__item:hover, .collage__item:focus-visible { transform: rotate(0) scale(1.06); z-index: 2; box-shadow: 0 20px 40px rgba(47, 43, 39, .25); outline: none; }
+.collage__item img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.collage__legende { font: italic 1.1rem var(--serif); color: var(--ink); padding: .55rem .2rem .7rem; text-align: center; }
+.collage__item:not(:has(.collage__legende)) { padding-bottom: 2rem; }
+@keyframes collage-in { from { opacity: 0; transform: rotate(var(--r)) translateY(20px) scale(.95); } }
+
+.visionneuse {
+  position: fixed; inset: 0; z-index: 2000; background: rgba(28, 25, 22, .92); display: grid; place-items: center;
+  padding: 3.5rem 1rem; animation: bulle-in .2s ease-out;
+}
+.visionneuse figure { margin: 0; max-width: min(1100px, 100%); max-height: 100%; display: flex; flex-direction: column; align-items: center; }
+.visionneuse img { max-width: 100%; max-height: calc(100vh - 9rem); object-fit: contain; border-radius: 6px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+.visionneuse figcaption { color: var(--cream); font: italic 1.3rem var(--serif); margin-top: .9rem; display: flex; gap: 1rem; align-items: baseline; }
+.visionneuse__compteur { font: 500 .8rem var(--sans); opacity: .6; font-style: normal; }
+.visionneuse__nav, .visionneuse__fermer {
+  position: absolute; background: rgba(255, 255, 255, .12); color: #fff; border: 0; border-radius: 50%;
+  width: 3rem; height: 3rem; font-size: 2rem; line-height: 1; cursor: pointer; display: grid; place-items: center;
+}
+.visionneuse__nav:hover, .visionneuse__fermer:hover { background: rgba(255, 255, 255, .25); }
+.visionneuse__nav--prec { left: 1rem; top: 50%; translate: 0 -50%; }
+.visionneuse__nav--suiv { right: 1rem; top: 50%; translate: 0 -50%; }
+.visionneuse__fermer { top: 1rem; right: 1rem; }
+@media (max-width: 560px) {
+  .collage__item { width: 44vw; margin: 0 -.4rem; }
+  .collage__item:nth-child(3n + 2) { margin-top: 0; }
+  .collage__item:nth-child(2n) { margin-top: 1.2rem; }
+  .visionneuse__nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .collage__item { animation: none; } }
+
+/* Mur photos */
+.mur__entete { text-align: center; max-width: 640px; margin: 0 auto 2.5rem; }
+.mur__intro { color: var(--muted); }
+.mur__envoi { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: .75rem; margin-top: 1.5rem; }
+.mur__prenom { display: flex; flex-direction: column; gap: .35rem; text-align: left; font-size: .85rem; font-weight: 500; }
+.mur__prenom input { font: 400 1rem var(--sans); padding: .75rem .9rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; width: 200px; }
+.mur__message { color: var(--sage-dark); font-weight: 600; margin-top: 1rem; }
+.mur__vide { text-align: center; color: var(--muted); font-style: italic; padding: 3rem 0; }
+.mur__compteur { text-align: center; color: var(--muted); font-size: .85rem; }
+.mur { columns: 4 220px; column-gap: .9rem; }
+.mur__photo {
+  display: block; width: 100%; margin: 0 0 .9rem; padding: 0; border: 0; background: var(--sand); border-radius: 10px;
+  overflow: hidden; cursor: zoom-in; position: relative; break-inside: avoid; animation: bulle-in .4s ease-out both;
+}
+.mur__photo img { display: block; width: 100%; height: auto; transition: transform .3s; }
+.mur__photo:hover img { transform: scale(1.04); }
+.mur__auteur {
+  position: absolute; left: .5rem; bottom: .5rem; font-size: .78rem; font-weight: 600; color: #fff;
+  background: rgba(0, 0, 0, .45); padding: .25rem .6rem; border-radius: 999px; backdrop-filter: blur(4px);
 }

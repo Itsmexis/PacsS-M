@@ -2,6 +2,7 @@
  * Reçoit les réponses du questionnaire (doPost) et alimente la page /#/stats (doGet).
  *
  * MISE À JOUR d'un script déjà déployé :
+ * (Au premier déploiement avec le mur photos, Google redemande l'autorisation d'accéder à Drive : accepte.)
  * 1. Dans la Google Sheet → Extensions → Apps Script : remplace tout le code par celui-ci
  * 2. Change STATS_KEY ci-dessous (c'est le mot de passe de la page stats)
  * 3. Enregistre, puis Déployer → Gérer les déploiements → ✏️ (crayon) → Version : « Nouvelle version » → Déployer
@@ -9,7 +10,12 @@
  */
 const STATS_KEY = 'change-moi'
 
+// Dossier Google Drive du mur photos
+const DOSSIER_PHOTOS = '1GIsEQBE9IbVR0vKqWGYTrsMFr5m0CoB7'
+
 function doPost(e) {
+  if (e.parameter.action === 'photo') return ajouterPhoto(e.parameter)
+
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]
   const data = e.parameter
   let headers = sheet.getLastRow() ? sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0] : []
@@ -25,6 +31,9 @@ function doPost(e) {
 }
 
 function doGet(e) {
+  // Public : liste des photos du mur
+  if (e.parameter.action === 'photos') return json({ ok: true, photos: listerPhotos() })
+
   // Public : tableau d'honneur de la Brigade de 11h (prénom + initiale seulement)
   if (e.parameter.action === 'brigade') return json({ ok: true, membres: brigade() })
 
@@ -55,6 +64,31 @@ function brigade() {
     })
   })
   return [...parPersonne.values()].filter((m) => m.brigade).map(({ prenom, initiale, moitie }) => ({ prenom, initiale, moitie }))
+}
+
+function ajouterPhoto(p) {
+  const prenom = String(p.prenom || '').trim().slice(0, 40)
+  const nom = Date.now() + '-' + (prenom.replace(/[^A-Za-z0-9-]/g, '') || 'invite') + '.jpg'
+  const blob = Utilities.newBlob(Utilities.base64Decode(p.data), 'image/jpeg', nom)
+  const fichier = DriveApp.getFolderById(DOSSIER_PHOTOS).createFile(blob)
+  fichier.setDescription(prenom)
+  try {
+    fichier.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW)
+  } catch (err) {
+    // Partage déjà hérité du dossier
+  }
+  return json({ ok: true, id: fichier.getId() })
+}
+
+function listerPhotos() {
+  const fichiers = DriveApp.getFolderById(DOSSIER_PHOTOS).getFiles()
+  const photos = []
+  while (fichiers.hasNext() && photos.length < 1000) {
+    const f = fichiers.next()
+    if (!f.getMimeType().startsWith('image/') || f.isTrashed()) continue
+    photos.push({ id: f.getId(), prenom: f.getDescription() || '', date: f.getDateCreated().toISOString() })
+  }
+  return photos.sort((a, b) => (a.date < b.date ? 1 : -1))
 }
 
 function json(obj) {

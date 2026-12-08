@@ -6,6 +6,7 @@ import Hero from '../components/Hero.jsx'
 import Section from '../components/Section.jsx'
 import Essentiels from '../components/Essentiels.jsx'
 import PhotoMairie from '../components/PhotoMairie.jsx'
+import Collage from '../components/Collage.jsx'
 import Brigade from '../components/Brigade.jsx'
 import Programme from '../components/Programme.jsx'
 import Lieu from '../components/Lieu.jsx'
@@ -37,6 +38,7 @@ export default function Home() {
       <Lieu />
       <PlanMarche />
       <Infos />
+      <Collage />
       <RsvpCta />
       <Faq />
     </>

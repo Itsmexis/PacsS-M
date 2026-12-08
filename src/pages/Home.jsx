@@ -22,7 +22,9 @@ export default function Home() {
     <>
       <Hero />
       <Section id="intro" alt>
-        <p className="intro">{couple.intro}</p>
+        <div className="intro">
+          {couple.intro.split('\n').map((ligne) => <p key={ligne}>{ligne}</p>)}
+        </div>
       </Section>
       <Essentiels />
       <Programme />

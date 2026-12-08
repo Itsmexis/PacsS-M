@@ -368,10 +368,19 @@ img { max-width: 100%; }
 .neige { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1500; }
 .neige__toggle {
   position: fixed; right: 1rem; bottom: 1rem; z-index: 1600; width: 2.8rem; height: 2.8rem; border-radius: 50%;
-  border: 1px solid var(--line); background: rgba(255, 255, 255, .9); font-size: 1.2rem; cursor: pointer;
-  box-shadow: 0 4px 14px rgba(28, 47, 61, .12); filter: grayscale(1) opacity(.6); transition: filter .2s, transform .2s;
+  display: grid; place-items: center; color: var(--muted); opacity: .7;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .9); cursor: pointer;
+  box-shadow: 0 4px 14px rgba(28, 47, 61, .12); transition: color .2s, opacity .2s, transform .2s;
 }
-.neige__toggle.is-on { filter: none; }
+.neige__toggle.is-on { color: var(--primaire); opacity: 1; }
+.neige__toggle:focus-visible { outline: 2px solid var(--primaire); outline-offset: 2px; }
+/* Mobile : le bouton se range dans la barre de navigation, à gauche du menu, pour ne rien recouvrir */
+@media (max-width: 860px) {
+  .neige__toggle {
+    top: calc((var(--nav-h) - 2.4rem) / 2); bottom: auto; right: 4.25rem; width: 2.4rem; height: 2.4rem;
+    background: transparent; border-color: transparent; box-shadow: none;
+  }
+}
 .neige__toggle:hover { transform: rotate(30deg); }
 .neige__toast {
   position: fixed; left: 50%; top: 5.5rem; transform: translateX(-50%); z-index: 1600;

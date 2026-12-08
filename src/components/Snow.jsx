@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Snowflake } from 'lucide-react'
 
 const STORAGE = 'pacs-neige'
 const CODE = 'moonboot'
@@ -133,7 +134,7 @@ export default function Snow() {
         aria-pressed={on}
         title={on ? 'Arrêter la neige' : 'Faire neiger'}
       >
-        ❄️<span className="sr-only">{on ? 'Arrêter la neige' : 'Faire neiger'}</span>
+        <Snowflake size={20} strokeWidth={1.8} aria-hidden /><span className="sr-only">{on ? 'Arrêter la neige' : 'Faire neiger'}</span>
       </button>
       {toast && <div className="neige__toast" role="status">🥾 MOONBOOT MODE ACTIVÉ 🥾</div>}
     </>

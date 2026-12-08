@@ -5,7 +5,8 @@ import { scrollToId } from '../utils.js'
 
 const sections = [
   { id: 'programme', label: 'Programme' },
-  { id: 'lieu', label: 'Lieu & plan' },
+  { id: 'lieu', label: 'Accès' },
+  { id: 'plan', label: 'Plan' },
   { id: 'infos', label: 'Infos pratiques' },
   { id: 'faq', label: 'FAQ' },
 ]

@@ -14,7 +14,7 @@ const pin = L.divIcon({
 export default function Lieu() {
   const q = encodeURIComponent(`${lieu.lat},${lieu.lng}`)
   return (
-    <Section id="lieu" eyebrow="Où ?" title="Lieu & plan" alt>
+    <Section id="lieu" eyebrow="Où ?" title="Comment venir" alt>
       <div className="lieu">
         <div className="lieu__text">
           <h3>{lieu.nom}</h3>

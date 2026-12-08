@@ -79,3 +79,23 @@ export const contact = {
 // Se règle dans un fichier .env : VITE_FORM_ENDPOINT=https://...
 // (Google Apps Script → voir docs/google-apps-script.gs, ou Formspree)
 export const formEndpoint = import.meta.env.VITE_FORM_ENDPOINT || ''
+
+// Légende du plan du marché (src/assets/plan-marche.webp)
+export const planLegende = {
+  principaux: [
+    { couleur: '#e4572e', icone: '🪑', titre: 'Nos tables', detail: 'Espace de convivialité, partie haute' },
+    { couleur: '#8c1c3a', icone: '🍷', titre: 'Vin', detail: 'Vitis Vinifera' },
+    { couleur: '#c07f12', icone: '🍺', titre: 'Bière', detail: 'Brasserie' },
+    { couleur: '#1f7a45', icone: '🍝', titre: 'Italien' },
+    { couleur: '#2f6fb5', icone: '🦪', titre: 'Huîtres' },
+    { couleur: '#9a5a2e', icone: '🥖', titre: 'Boulangerie' },
+    { couleur: '#7b5cd6', icone: '🧸', titre: 'Table enfants', detail: 'Au bout de l’Italien, à côté de nos tables', contour: true },
+  ],
+  autres: [
+    { icone: '🥘', titre: 'Marrakech' },
+    { icone: '🧆', titre: 'Libanais' },
+    { icone: '🫒', titre: 'Tapas' },
+    { icone: '🍕', titre: 'Pizza' },
+    { icone: '🚻', titre: 'Toilettes', detail: 'Près de l’entrée du bas' },
+  ],
+}

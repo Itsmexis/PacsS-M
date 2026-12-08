@@ -88,7 +88,7 @@ export default function PlanMarche() {
                 className={`plan__spot plan__spot--${s.forme ?? 'rond'} ${activeId === s.id ? 'is-active' : ''}`}
                 style={{
                   left: `${s.x}%`, top: `${s.y}%`, width: `${s.w}%`, height: `${s.h}%`,
-                  '--c': s.couleur ?? 'var(--sage)',
+                  '--c': s.couleur ?? 'var(--primaire)',
                 }}
                 onClick={(e) => { e.stopPropagation(); toggle(s.id) }}
                 onMouseEnter={() => setHovered(s.id)}
@@ -101,7 +101,7 @@ export default function PlanMarche() {
               <div
                 key={active.id}
                 className={`plan__bulle ${active.x > 50 ? 'plan__bulle--gauche' : ''} ${active.y > 85 ? 'plan__bulle--haut' : ''} ${active.y > 50 ? 'is-bas' : 'is-haut'}`}
-                style={{ left: `${active.x}%`, top: `${active.y}%`, '--c': active.couleur ?? 'var(--sage)' }}
+                style={{ left: `${active.x}%`, top: `${active.y}%`, '--c': active.couleur ?? 'var(--primaire)' }}
                 onClick={(e) => e.stopPropagation()}
               >
                 <strong>{active.icone} {active.titre}</strong>

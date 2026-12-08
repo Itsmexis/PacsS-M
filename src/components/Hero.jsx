@@ -30,7 +30,7 @@ export default function Hero() {
           </h1>
           <p className="hero__subtitle">{couple.accroche}</p>
           <div className="hero__actions">
-            <Link to="/questionnaire" className="btn btn--light">Répondre au questionnaire</Link>
+            <Link to="/questionnaire" className="btn">Répondre au questionnaire</Link>
             <AddToCalendar />
           </div>
         </div>

@@ -341,7 +341,6 @@ img { max-width: 100%; }
 }
 .essentiel:nth-child(2) { border-top-color: var(--primaire); }
 .essentiel:nth-child(3) { border-top-color: #7b5cd6; }
-.essentiel__num { position: absolute; top: 1.25rem; right: 1.5rem; font: 600 1.1rem var(--serif); color: var(--line); }
 .essentiel__icone { font-size: 2.2rem; display: block; margin-bottom: .75rem; }
 .essentiel h3 { font-size: 1.6rem; }
 .essentiel p { color: var(--muted); margin: 0; }

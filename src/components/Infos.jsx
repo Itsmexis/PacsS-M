@@ -4,7 +4,7 @@ import { selectSpot } from './PlanMarche.jsx'
 
 export default function Infos() {
   return (
-    <Section id="infos" eyebrow="Bon à savoir" title="Infos pratiques">
+    <Section id="infos" title="Infos pratiques">
       <div className="cards">
         {infos.map((i) => (
           <article key={i.titre} className="card">

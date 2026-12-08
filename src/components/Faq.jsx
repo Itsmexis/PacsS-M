@@ -3,7 +3,7 @@ import Section from './Section.jsx'
 
 export default function Faq() {
   return (
-    <Section id="faq" eyebrow="Questions" title="FAQ" alt>
+    <Section id="faq" title="FAQ" alt>
       <div className="faq">
         {faq.map((f) => (
           <details key={f.q} className="faq__item">

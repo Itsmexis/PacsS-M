@@ -3,7 +3,7 @@ import Section from './Section.jsx'
 
 export default function Programme() {
   return (
-    <Section id="programme" eyebrow="Le jour J" title="Programme">
+    <Section id="programme" title="Programme">
       <ol className="timeline">
         {programme.map((p) => (
           <li key={p.heure + p.titre} className="timeline__item">

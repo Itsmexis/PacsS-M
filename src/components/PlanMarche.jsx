@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import plan from '../assets/plan-marche.webp'
-import { lieu, planSpots } from '../config.js'
+import { planSpots } from '../config.js'
 import Section from './Section.jsx'
 
 // Permet à n'importe quel composant de sélectionner un point du plan
@@ -68,7 +68,7 @@ export default function PlanMarche() {
   )
 
   return (
-    <Section id="plan" eyebrow={`${lieu.nom} · 85 bis bd de Magenta`} title="Le plan du marché">
+    <Section id="plan" title="Le plan du marché">
       <p className="plan__aide">Touchez un stand sur le plan ou dans la légende pour le repérer.</p>
       <div className="plan">
         <div className="plan__stage">

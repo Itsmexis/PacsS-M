@@ -55,6 +55,7 @@ function doGet(e) {
 
   if (!e.parameter.key || e.parameter.key !== STATS_KEY) return json({ ok: false, error: 'unauthorized' })
   const values = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0].getDataRange().getDisplayValues()
+  if (values.length < 2) return json({ ok: true, reponses: [] })
   const [headers, ...rows] = values
   const reponses = rows
     .filter((r) => r.some((c) => c !== ''))
@@ -64,6 +65,7 @@ function doGet(e) {
 
 function brigade() {
   const values = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0].getDataRange().getDisplayValues()
+  if (values.length < 2) return [] // feuille vide ou en-têtes seuls
   const [headers, ...rows] = values
   const col = (nom) => headers.indexOf(nom)
   const parPersonne = new Map()

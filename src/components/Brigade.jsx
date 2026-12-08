@@ -5,17 +5,19 @@ import Section from './Section.jsx'
 
 // Tableau d'honneur : invités qui arrivent avant 11h30 (lu depuis la Google Sheet)
 export default function Brigade() {
-  const [membres, setMembres] = useState(null)
+  // La section est toujours visible ; la liste se remplit dès que le script Google répond
+  const [membres, setMembres] = useState([])
 
   useEffect(() => {
     if (!formEndpoint) return
     fetch(`${formEndpoint}?action=brigade`)
       .then((r) => r.json())
-      .then((j) => j.ok && Array.isArray(j.membres) && setMembres(j.membres))
-      .catch(() => {})
+      .then((j) => {
+        if (j.ok && Array.isArray(j.membres)) setMembres(j.membres)
+        else console.warn('Brigade : réponse inattendue du script Google', j)
+      })
+      .catch((err) => console.warn('Brigade : script Google injoignable', err))
   }, [])
-
-  if (!membres) return null // script pas encore à jour : on n'affiche rien
   const personnes = membres.reduce((n, m) => n + (m.moitie ? 2 : 1), 0)
 
   return (
@@ -23,7 +25,7 @@ export default function Brigade() {
       <div className="brigade">
         <div className="brigade__compteur">
           <span className="brigade__nombre">{personnes}</span>
-          <span>personne{personnes > 1 ? 's' : ''} engagée{personnes > 1 ? 's' : ''} à être là avant 11h30</span>
+          <span>personne{personnes > 1 ? 's' : ''} engagée{personnes > 1 ? "s" : ""} à être là entre 11h et 11h30</span>
         </div>
         {membres.length > 0 ? (
           <ul className="brigade__liste">

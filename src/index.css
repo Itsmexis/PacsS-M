@@ -343,7 +343,7 @@ img { max-width: 100%; }
 /* Brigade de 11h */
 .brigade { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; margin-top: 1.5rem; }
 .brigade__compteur { display: flex; align-items: baseline; gap: .8rem; font-size: 1.1rem; color: var(--muted); }
-.brigade__nombre { font: 600 4rem/1 var(--serif); color: var(--terracotta); }
+.brigade__nombre { font: 600 4rem/1 var(--serif); color: var(--terracotta); font-variant-numeric: lining-nums; }
 .brigade__liste { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
 .brigade__membre { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .45rem 1rem; font-weight: 500; animation: bulle-in .3s ease-out both; }
 .brigade__plus { color: var(--sage-dark); font-weight: 600; }

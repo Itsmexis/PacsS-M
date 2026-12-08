@@ -266,7 +266,8 @@ img { max-width: 100%; }
 }
 .plan__bulle--gauche { transform: translate(calc(-100% - 14%), -50%); margin-left: -4%; }
 .plan__bulle--haut { transform: translate(calc(-100% - 14%), -110%); }
-.plan__bulle strong { display: block; font-size: 1rem; }
+.plan__bulle strong { display: flex; align-items: center; gap: .4rem; font-size: 1rem; }
+.plan__bulle-icone { display: inline-flex; color: var(--c); }
 .plan__bulle-detail { display: block; color: var(--muted); font-size: .8rem; }
 .plan__bulle p { margin: .35rem 0 0; }
 @keyframes bulle-in { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
@@ -286,13 +287,13 @@ img { max-width: 100%; }
 .legende__item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .legende__pastille {
   flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
-  font-size: 1.1rem; border: 2px solid transparent;
+  border: 2px solid transparent;
 }
-.legende__pastille--neutre { background: #fff; border-color: var(--line); }
+.legende__pastille--neutre { background: #fff; border-color: var(--line); color: var(--primaire); }
 .legende__detail { color: var(--muted); }
 .legende__titre {
   margin: 1.5rem 0 .75rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
-  text-transform: uppercase; letter-spacing: .2em; font-size: .75rem; font-weight: 600; color: var(--muted);
+  font-size: .9rem; font-weight: 600; color: var(--muted);
 }
 .card__lien {
   margin-top: 1rem; padding: 0; background: none; border: 0; cursor: pointer;

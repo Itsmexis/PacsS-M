@@ -28,6 +28,7 @@ function autoriser() {
 }
 
 function doPost(e) {
+  if (!e) return autoriser() // lancé depuis l'éditeur : on fait juste la vérification
   if (e.parameter.action === 'photo') return ajouterPhoto(e.parameter)
 
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]
@@ -45,6 +46,7 @@ function doPost(e) {
 }
 
 function doGet(e) {
+  if (!e) return autoriser() // lancé depuis l'éditeur : on fait juste la vérification
   // Public : liste des photos du mur
   if (e.parameter.action === 'photos') return json({ ok: true, photos: listerPhotos() })
 

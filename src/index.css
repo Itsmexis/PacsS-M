@@ -329,4 +329,3 @@ img { max-width: 100%; }
 .stats__table th, .stats__table td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .stats__table th { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); background: var(--cream); white-space: nowrap; }
 .stats__table tr:last-child td { border-bottom: 0; }
-.stats__email { color: var(--muted); font-size: .8rem; }

@@ -3,14 +3,16 @@
 const nbEnfants = (v) => (v === '5+' ? 5 : Number(v) || 0)
 const oui = (v) => String(v).toLowerCase() === 'oui'
 
-// Un même email qui répond deux fois : on garde sa dernière réponse
+// Même prénom + nom (sans tenir compte des accents, majuscules, espaces) : on garde la dernière réponse
+const normalise = (t = '') => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim()
+
 export function dedupe(reponses) {
-  const parEmail = new Map()
+  const parPersonne = new Map()
   reponses.forEach((r, i) => {
-    const cle = (r.email || '').trim().toLowerCase() || `sans-email-${i}`
-    parEmail.set(cle, r)
+    const cle = normalise(`${r.prenom} ${r.nom}`) || `anonyme-${i}`
+    parPersonne.set(cle, r)
   })
-  return [...parEmail.values()]
+  return [...parPersonne.values()]
 }
 
 export function computeStats(brutes) {

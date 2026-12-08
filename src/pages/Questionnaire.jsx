@@ -4,7 +4,7 @@ import { couple, rsvpDeadline, formEndpoint } from '../config.js'
 import { formatDate } from '../utils.js'
 
 const initial = {
-  prenom: '', nom: '', email: '',
+  prenom: '', nom: '',
   avant1130: '', moitie: '', enfants: '0', babysitter: '', huitres: '', allergies: '',
 }
 
@@ -97,7 +97,6 @@ export default function Questionnaire() {
               <label>Prénom *<input name="prenom" value={data.prenom} onChange={set} required autoComplete="given-name" /></label>
               <label>Nom *<input name="nom" value={data.nom} onChange={set} required autoComplete="family-name" /></label>
             </div>
-            <label>Email *<input type="email" name="email" value={data.email} onChange={set} required autoComplete="email" /></label>
           </fieldset>
 
           <fieldset>

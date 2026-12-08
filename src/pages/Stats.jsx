@@ -109,8 +109,8 @@ export default function Stats() {
           </thead>
           <tbody>
             {s.reponses.map((r, i) => (
-              <tr key={r.email || i}>
-                <td><strong>{r.prenom} {r.nom}</strong><br /><span className="stats__email">{r.email}</span></td>
+              <tr key={`${r.prenom}-${r.nom}-${i}`}>
+                <td><strong>{r.prenom} {r.nom}</strong></td>
                 <td><OuiNon v={r.avant1130} /></td>
                 <td><OuiNon v={r.moitie} /></td>
                 <td>{r.enfants || ''}</td>

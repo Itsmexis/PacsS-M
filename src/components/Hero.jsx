@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { couple, lieu } from '../config.js'
-import { formatDate } from '../utils.js'
+import { formatDate, scrollToId } from '../utils.js'
 import Countdown from './Countdown.jsx'
 import AddToCalendar from './AddToCalendar.jsx'
+import { useBrigade } from '../useBrigade.js'
 
 // Les arches de la verrière du marché, en filigrane
 const Verriere = () => (
@@ -18,6 +19,7 @@ const Verriere = () => (
 )
 
 export default function Hero() {
+  const { personnes } = useBrigade()
   const adresseCourte = lieu.adresse.split(',')[0].replace('boulevard', 'bd')
   return (
     <section className="hero" id="accueil">
@@ -33,6 +35,11 @@ export default function Hero() {
             <Link to="/questionnaire" className="btn">Répondre au questionnaire</Link>
             <AddToCalendar />
           </div>
+          <button className="hero__brigade" onClick={() => scrollToId('brigade')}>
+            🎖️ {personnes > 0
+              ? <><strong>{personnes}</strong> personne{personnes > 1 ? 's' : ''} dans la Brigade de 11h</>
+              : <>Rejoignez la <strong>Brigade de 11h</strong></>}
+          </button>
         </div>
 
         <aside className="forfait" aria-label="L'essentiel du jour J">
@@ -42,7 +49,7 @@ export default function Hero() {
           </p>
           <div className="forfait__corps">
             <p className="forfait__date">{formatDate(couple.date)}</p>
-            <p className="forfait__heure">De 11h jusqu’au bout de la nuit</p>
+            <p className="forfait__heure">Dès 11h, jusqu’au bout de la nuit</p>
             <p className="forfait__lieu">
               {lieu.nom}
               <br />

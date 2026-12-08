@@ -8,18 +8,19 @@ export const couple = {
   // Début et fin de la fête (heure de Paris : +01:00 en hiver)
   date: '2027-01-16T11:00:00+01:00',
   fin: '2027-01-17T02:00:00+01:00',
-  accroche: 'On se pacse — et on veut fêter ça avec vous.',
+  accroche: 'On s’est pacsés ! Maintenant, on fête ça avec vous.',
   intro:
     // Un retour à la ligne (\n) = une nouvelle ligne sur le site
-    "Après quelques années à partager le même canapé, on officialise.\nPas de grande cérémonie, juste une belle journée entourés des gens qu'on aime.\nVenez comme vous êtes, repartez avec de beaux souvenirs.",
+    "Après quelques années à partager le même canapé, c’est officiel.\nPas de grande cérémonie, juste une belle journée entourés des gens qu'on aime.\nVenez comme vous êtes, repartez avec de beaux souvenirs.",
 }
 
 // Date limite de réponse au questionnaire
 export const rsvpDeadline = '2026-12-31'
 
 export const programme = [
-  { heure: '11h00', titre: 'Rendez-vous au marché', texte: 'Mode happening : on prend les tables d’assaut. Soyez là dès 11h, au plus tard 11h30 !' },
-  { heure: '12h30', titre: 'Déjeuner', texte: 'On fait le tour des stands et on mange ensemble. Les retardataires nous rejoignent au fil de l’après-midi.' },
+  { heure: '11h00', titre: 'Rendez-vous au marché', texte: 'Mode happening : on prend les tables d’assaut. Soyez là dès 11h !' },
+  { heure: '11h30', titre: 'Premier drink', texte: 'On trinque tous ensemble ! 🥂' },
+  { heure: '12h00', titre: 'Déjeuner', texte: 'On fait le tour des stands et on mange ensemble. Les retardataires nous rejoignent au fil de l’après-midi.' },
   { heure: 'Apéro', titre: 'Direction le bar', texte: 'On continue la fête au bar. Adresse : TBD.' },
   { heure: 'Soirée', titre: "Jusqu'au bout de la nuit", texte: 'Pas d’heure de fin. On compte sur vous.' },
 ]
@@ -28,13 +29,14 @@ export const programme = [
 export const essentiels = [
   {
     icone: 'horloge',
-    titre: 'Mode happening : 11h, 11h30 max',
-    texte: 'Les tables ne se réservent pas au marché, c’est interdit. Alors on fait ça en happening : on a besoin d’un maximum de monde dès 11h, au plus tard 11h30, pour occuper les tables. Les autres nous rejoindront au fil de la journée.',
+    titre: 'Mode happening : dès 11h',
+    lien: { label: 'Rejoindre la Brigade de 11h 🎖️', to: '/questionnaire' },
+    texte: 'Les tables ne se réservent pas au marché, c’est interdit. Alors on fait ça en happening : on a besoin d’un maximum de monde dès 11h pour occuper les tables. Les autres nous rejoindront au fil de la journée.',
   },
   {
     icone: 'ski',
-    titre: 'Thème après-ski',
-    texte: 'Le marché est couvert mais pas chauffé : il fait froid ! Le thème après-ski, c’est à la fois le dress code et notre conseil pour rester au chaud tout l’après-midi. Doudoune, bonnet, moon boots, combi de ski : tout est permis.',
+    titre: 'Thème Après-ski Folie Douce',
+    texte: 'Le marché est couvert mais pas chauffé : il fait froid ! Le thème Après-ski Folie Douce, c’est à la fois le dress code et notre conseil pour rester au chaud tout l’après-midi. Doudoune, bonnet, moon boots, combi de ski… Surprenez-nous !',
   },
   {
     icone: 'enfants',
@@ -61,16 +63,10 @@ export const infos = [
   {
     icone: 'cadeau',
     titre: 'Cadeaux',
-    texte: 'On ne veut pas de cadeaux. Votre présence suffit !',
+    texte: 'Notre plus beau cadeau, c’est vous, et ce moment partagé ensemble. On ne veut pas de cadeau 🙂',
   },
 ]
 
-export const faq = [
-  { q: 'Jusqu’à quand puis-je répondre au questionnaire ?', r: 'Idéalement avant le 31 décembre 2026, pour qu’on puisse tout organiser.' },
-  { q: 'Je ne pourrai pas être là à 11h30, je viens quand même ?', r: 'Bien sûr ! Indiquez-le dans le questionnaire et rejoignez-nous quand vous pouvez : au marché, puis au bar.' },
-  { q: 'Je ne suis pas sûr·e de pouvoir venir, je fais quoi ?', r: 'Répondez quand même au questionnaire, et écrivez-nous si ça change.' },
-  { q: 'Puis-je venir accompagné·e ?', r: 'Oui, avec votre moitié ! Indiquez-le dans le questionnaire.' },
-]
 
 // URL où sont envoyées les réponses du questionnaire.
 // Se règle dans un fichier .env : VITE_FORM_ENDPOINT=https://...
@@ -81,7 +77,7 @@ export const formEndpoint = import.meta.env.VITE_FORM_ENDPOINT || ''
 // x / y = centre du point sur l'image, en % ; w / h = taille de la zone cliquable, en %
 export const planSpots = [
   { id: 'tables', groupe: 'principal', couleur: '#c2511b', icone: 'tables', titre: 'Nos tables', detail: 'Espace de convivialité, partie haute',
-    description: 'Notre QG toute la journée. Tables non réservables : arrivez entre 11h et 11h30 pour nous aider à les tenir !', x: 29.9, y: 46.5, w: 13.2, h: 15.2, forme: 'rect' },
+    description: 'Notre QG toute la journée. Tables non réservables : arrivez dès 11h pour nous aider à les tenir !', x: 29.9, y: 46.5, w: 13.2, h: 15.2, forme: 'rect' },
   { id: 'vin', groupe: 'principal', couleur: '#8c1c3a', icone: 'vin', titre: 'Vin', detail: 'Vitis Vinifera',
     description: 'Le caviste du marché, juste à côté de nos tables.', x: 42.8, y: 43.9, w: 9, h: 6.2 },
   { id: 'biere', groupe: 'principal', couleur: '#c07f12', icone: 'biere', titre: 'Bière', detail: 'Brasserie',

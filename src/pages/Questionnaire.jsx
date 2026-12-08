@@ -2,16 +2,18 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { couple, rsvpDeadline, formEndpoint } from '../config.js'
 import { formatDate } from '../utils.js'
+import BrigadeBadge from '../components/BrigadeBadge.jsx'
 
 const initial = {
   prenom: '', nom: '',
-  avant1130: '', moitie: '', enfants: '0', babysitter: '', huitres: '', allergies: '',
+  avant1130: '', moitie: '', prenomMoitie: '', enfants: '0', babysitter: '', huitres: '', allergies: '',
 }
 
 async function send(data) {
   const payload = { ...data, envoyeLe: new Date().toISOString() }
   // Pas d'enfants : la question babysitter est sans objet
   if (data.enfants === '0') payload.babysitter = ''
+  if (data.moitie !== 'oui') payload.prenomMoitie = ''
   if (!formEndpoint) {
     console.warn('VITE_FORM_ENDPOINT non configuré — réponse non envoyée :', payload)
     await new Promise((r) => setTimeout(r, 600))
@@ -72,8 +74,9 @@ export default function Questionnaire() {
           <p className="eyebrow">Merci {data.prenom} !</p>
           <h1 className="section__title">On a hâte de vous voir ⛷️</h1>
           <p>
-            {`C’est noté. Rendez-vous le ${formatDate(couple.date)}${data.avant1130 === 'oui' ? ', entre 11h et 11h30' : ''}. N’oubliez pas votre tenue après-ski !`}
+            {`C’est noté. Rendez-vous le ${formatDate(couple.date)}${data.avant1130 === 'oui' ? ', dès 11h' : ''}. N’oubliez pas votre tenue Après-ski Folie Douce !`}
           </p>
+          {data.avant1130 === 'oui' && <BrigadeBadge prenom={data.prenom.trim()} />}
           <Link to="/" className="btn">Retour à l’accueil</Link>
         </div>
       </section>
@@ -86,9 +89,10 @@ export default function Questionnaire() {
         <p className="eyebrow">Questionnaire invités</p>
         <h1 className="section__title">Dites-nous tout</h1>
         <p className="form-intro">
-          1 minute chrono, une réponse par foyer. Merci de répondre avant le{' '}
+          1 minute chrono. Merci de répondre avant le{' '}
           <strong>{formatDate(rsvpDeadline, { weekday: undefined })}</strong>.
         </p>
+        <p className="form-note">💑 <strong>Une seule réponse par couple</strong> : si vous venez à deux, l’un de vous répond pour les deux.</p>
 
         <form className="form" onSubmit={submit}>
           <fieldset>
@@ -103,18 +107,25 @@ export default function Questionnaire() {
             <legend>Le jour J</legend>
             <OuiNon
                 name="avant1130"
-                label="On fait l’effort d’arriver avant 11h30 ?"
-                hint="Les tables ne se réservent pas : plus on est nombreux tôt, plus on en garde."
+                label="On fait l’effort d’être là dès 11h ?"
+                hint="Les tables ne se réservent pas : plus on est nombreux tôt, plus on en garde. En bonus : un badge officiel de la Brigade de 11h 🎖️"
                 value={data.avant1130}
                 onChange={set}
                 oui="Oui, on y sera 💪"
                 non="Non, on vous rejoint plus tard"
+                
               />
           </fieldset>
 
               <fieldset>
                 <legend>Qui vient avec vous ?</legend>
                 <OuiNon name="moitie" label="Je viens accompagné·e de ma moitié" value={data.moitie} onChange={set} />
+                {data.moitie === 'oui' && (
+                  <label>
+                    Prénom de votre moitié *
+                    <input name="prenomMoitie" value={data.prenomMoitie} onChange={set} required placeholder="Pas besoin qu’elle/il réponde à son tour 😉" />
+                  </label>
+                )}
                 <label>
                   Nombre d’enfants
                   <select name="enfants" value={data.enfants} onChange={set}>

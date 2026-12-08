@@ -15,6 +15,21 @@ export function dedupe(reponses) {
   return [...parPersonne.values()]
 }
 
+// Les deux membres d'un couple ont répondu chacun en cochant « avec ma moitié » : ils sont comptés 2 fois
+function couplesEnDouble(reponses) {
+  const paires = []
+  reponses.forEach((a, i) => {
+    if (!oui(a.moitie)) return
+    reponses.forEach((b, j) => {
+      if (j <= i || !oui(b.moitie)) return
+      const aCiteB = normalise(a.prenomMoitie) && normalise(a.prenomMoitie) === normalise(b.prenom)
+      const bCiteA = normalise(b.prenomMoitie) && normalise(b.prenomMoitie) === normalise(a.prenom)
+      if (aCiteB || bCiteA) paires.push([a, b])
+    })
+  })
+  return paires.map(([a, b]) => ({ a: `${a.prenom} ${a.nom}`, b: `${b.prenom} ${b.nom}` }))
+}
+
 export function computeStats(brutes) {
   const reponses = dedupe(brutes).map((r) => {
     const adultes = 1 + (oui(r.moitie) ? 1 : 0)
@@ -41,6 +56,7 @@ export function computeStats(brutes) {
       foyers: somme((r) => (oui(r.huitres) ? 1 : 0)),
       personnes: somme((r) => (oui(r.huitres) ? r.adultes : 0)),
     },
+    couples: couplesEnDouble(reponses),
     allergies: reponses.filter((r) => (r.allergies || '').trim()).map((r) => ({ qui: `${r.prenom} ${r.nom}`, texte: r.allergies })),
   }
 }

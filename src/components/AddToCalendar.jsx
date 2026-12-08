@@ -2,7 +2,19 @@ import { useEffect, useRef, useState } from 'react'
 import { couple, lieu } from '../config.js'
 
 const titre = `PACS de ${couple.prenom1} & ${couple.prenom2}`
-const description = `On se pacse ! Rendez-vous au ${lieu.nom.replace('Marché', 'marché')}, puis au bar jusqu'au bout de la nuit.\n${window.location.origin}`
+const site = 'https://sm.de-wit.fr'
+const description = [
+  'On s’est pacsés, on fête ça avec vous !',
+  '',
+  '⏰ Mode happening : les tables ne se réservent pas, soyez là dès 11h.',
+  '⛷️ Thème Après-ski Folie Douce : le marché n’est pas chauffé, sortez doudoune, bonnet et moon boots. Surprenez-nous !',
+  '🧸 Enfants bienvenus : babysitters à la table de l’Italien.',
+  '',
+  `🗺️ Plan du marché : ${site}/#/plan`,
+  `📸 Mur photos : ${site}/#/photos`,
+  '',
+  'Puis le bar, jusqu’au bout de la nuit !',
+].join('\n')
 const adresse = `${lieu.nom}, ${lieu.adresse}`
 
 // 20270116T100000Z

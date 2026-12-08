@@ -65,12 +65,6 @@ export const infos = [
   },
 ]
 
-export const faq = [
-  { q: 'Jusqu’à quand puis-je répondre au questionnaire ?', r: 'Idéalement avant le 31 décembre 2026, pour qu’on puisse tout organiser.' },
-  { q: 'Je ne pourrai pas être là à 11h30, je viens quand même ?', r: 'Bien sûr ! Indiquez-le dans le questionnaire et rejoignez-nous quand vous pouvez : au marché, puis au bar.' },
-  { q: 'Je ne suis pas sûr·e de pouvoir venir, je fais quoi ?', r: 'Répondez quand même au questionnaire, et écrivez-nous si ça change.' },
-  { q: 'Puis-je venir accompagné·e ?', r: 'Oui, avec votre moitié ! Indiquez-le dans le questionnaire.' },
-]
 
 // URL où sont envoyées les réponses du questionnaire.
 // Se règle dans un fichier .env : VITE_FORM_ENDPOINT=https://...

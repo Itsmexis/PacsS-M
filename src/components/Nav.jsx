@@ -10,7 +10,6 @@ const sections = [
   { id: 'lieu', label: 'Accès' },
   { id: 'plan', label: 'Plan' },
   { id: 'infos', label: 'Infos pratiques' },
-  { id: 'faq', label: 'FAQ' },
 ]
 
 export default function Nav() {

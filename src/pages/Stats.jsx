@@ -175,11 +175,19 @@ export default function Stats() {
       <div className="stats">
         <Tuile valeur={s.foyers} label="réponses" detail={s.doublons ? `${s.doublons} doublon(s) ignoré(s)` : 'foyers'} />
         <Tuile valeur={s.adultes + s.enfants} label="personnes" detail={`${s.adultes} adultes · ${s.enfants} enfants`} />
-        <Tuile valeur={s.avant1130.personnes} label="adultes avant 11h30" detail={`${s.avant1130.foyers} foyer(s) sur ${s.foyers}`} />
+        <Tuile valeur={s.avant1130.personnes} label="adultes dès 11h" detail={`${s.avant1130.foyers} foyer(s) sur ${s.foyers}`} />
         <Tuile valeur={s.moities} label="moitiés" detail="viennent accompagnés" />
         <Tuile valeur={s.babysitter.enfants} label="enfants aux babysitters" detail={`sur ${s.enfants} enfant(s) · ${s.babysitter.foyers} foyer(s)`} />
         <Tuile valeur={s.huitres.personnes} label="mangeurs d’huîtres" detail={`${s.huitres.foyers} foyer(s)`} />
       </div>
+
+      {s.couples.length > 0 && (
+        <div className="diagnostic diagnostic--ko">
+          <strong>⚠️ Couple(s) compté(s) en double</strong>
+          <p>Ces personnes ont chacune répondu « avec ma moitié » : les totaux les comptent 4 au lieu de 2. Supprime une des deux lignes dans la Google Sheet.</p>
+          <ul>{s.couples.map((c) => <li key={c.a + c.b}>{c.a} ↔ {c.b}</li>)}</ul>
+        </div>
+      )}
 
       {s.allergies.length > 0 && (
         <>
@@ -194,14 +202,14 @@ export default function Stats() {
       <div className="stats__table-wrap">
         <table className="stats__table">
           <thead>
-            <tr><th>Nom</th><th>Avant 11h30</th><th>Moitié</th><th>Enfants</th><th>Babysitter</th><th>Huîtres</th><th>Allergies</th></tr>
+            <tr><th>Nom</th><th>Dès 11h</th><th>Moitié</th><th>Enfants</th><th>Babysitter</th><th>Huîtres</th><th>Allergies</th></tr>
           </thead>
           <tbody>
             {s.reponses.map((r, i) => (
               <tr key={`${r.prenom}-${r.nom}-${i}`}>
                 <td><strong>{r.prenom} {r.nom}</strong></td>
                 <td><OuiNon v={r.avant1130} /></td>
-                <td><OuiNon v={r.moitie} /></td>
+                <td>{String(r.moitie).toLowerCase() === 'oui' ? (r.prenomMoitie || '✓') : <OuiNon v={r.moitie} />}</td>
                 <td>{r.enfants || ''}</td>
                 <td>{r.enfants ? (r.babysitter ? '✓' : '—') : ''}</td>
                 <td><OuiNon v={r.huitres} /></td>

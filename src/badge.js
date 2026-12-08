@@ -73,7 +73,7 @@ export async function genererBadge(prenom) {
 
   ctx.fillStyle = '#2f2b27'
   ctx.font = '500 30px Inter, sans-serif'
-  ctx.fillText(`PACS de ${couple.prenom1} & ${couple.prenom2} · 16 janvier · avant 11h30`, S / 2, 900)
+  ctx.fillText(`PACS de ${couple.prenom1} & ${couple.prenom2} · 16 janvier · dès 11h`, S / 2, 900)
   ctx.fillStyle = '#7a8b6f'
   ctx.font = '600 28px Inter, sans-serif'
   ctx.fillText('sm.de-wit.fr', S / 2, 950)

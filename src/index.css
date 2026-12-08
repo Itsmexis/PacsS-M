@@ -459,3 +459,5 @@ img { max-width: 100%; }
 .diagnostic--ok { border-color: #c9d4c1; background: #f4f7f1; }
 .essentiel__lien { margin-top: 1.25rem; }
 .essentiel { display: flex; flex-direction: column; align-items: flex-start; }
+.form-note { margin: -1.5rem 0 2.5rem; padding: .75rem 1rem; border-radius: var(--radius); background: var(--sand); }
+.diagnostic ul { margin: .5rem 0 0; padding-left: 1.2rem; }

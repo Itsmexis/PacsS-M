@@ -1,7 +1,7 @@
 import { useBrigade } from '../useBrigade.js'
 import Section from './Section.jsx'
 
-// Tableau d'honneur : invités qui arrivent avant 11h30 (lu depuis la Google Sheet)
+// Tableau d'honneur : invités qui sont là dès 11h (lu depuis la Google Sheet)
 export default function Brigade() {
   const { membres, personnes } = useBrigade()
 
@@ -10,7 +10,7 @@ export default function Brigade() {
       <div className="brigade">
         <div className="brigade__compteur">
           <span className="brigade__nombre">{personnes}</span>
-          <span>personne{personnes > 1 ? 's' : ''} engagée{personnes > 1 ? "s" : ""} à être là entre 11h et 11h30</span>
+          <span>personne{personnes > 1 ? 's' : ''} engagée{personnes > 1 ? "s" : ""} à être là dès 11h</span>
         </div>
         {membres.length > 0 ? (
           <ul className="brigade__liste">

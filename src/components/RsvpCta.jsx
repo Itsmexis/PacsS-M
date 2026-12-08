@@ -8,7 +8,7 @@ export default function RsvpCta() {
       <div className="container">
         <h2>Vous venez ?</h2>
         <p>
-          Aidez-nous à tout organiser : présence, arrivée avant 11h30, enfants, huîtres…<br />
+          Aidez-nous à tout organiser : présence, arrivée dès 11h, enfants, huîtres…<br />
           Merci de répondre avant le <strong>{formatDate(rsvpDeadline, { weekday: undefined })}</strong>.
         </p>
         <Link to="/questionnaire" className="btn btn--light">Remplir le questionnaire</Link>

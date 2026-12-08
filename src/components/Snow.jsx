@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Snowflake } from 'lucide-react'
+import { useLang } from '../i18n.jsx'
 
 const STORAGE = 'pacs-neige'
 const CODE = 'moonboot'
@@ -13,6 +14,7 @@ export default function Snow() {
   const canvas = useRef(null)
   const [on, setOn] = useState(() => localStorage.getItem(STORAGE) !== 'off' && !reduceMotion())
   const [toast, setToast] = useState(false)
+  const { t } = useLang()
   const state = useRef({ flocons: [], bottes: [], on })
 
   useEffect(() => {
@@ -132,11 +134,11 @@ export default function Snow() {
         className={`neige__toggle ${on ? 'is-on' : ''}`}
         onClick={() => setOn(!on)}
         aria-pressed={on}
-        title={on ? 'Arrêter la neige' : 'Faire neiger'}
+        title={on ? t({ fr: 'Arrêter la neige', en: 'Stop the snow' }) : t({ fr: 'Faire neiger', en: 'Make it snow' })}
       >
-        <Snowflake size={20} strokeWidth={1.8} aria-hidden /><span className="sr-only">{on ? 'Arrêter la neige' : 'Faire neiger'}</span>
+        <Snowflake size={20} strokeWidth={1.8} aria-hidden /><span className="sr-only">{on ? t({ fr: 'Arrêter la neige', en: 'Stop the snow' }) : t({ fr: 'Faire neiger', en: 'Make it snow' })}</span>
       </button>
-      {toast && <div className="neige__toast" role="status">🥾 MOONBOOT MODE ACTIVÉ 🥾</div>}
+      {toast && <div className="neige__toast" role="status">🥾 {t({ fr: 'MOONBOOT MODE ACTIVÉ', en: 'MOONBOOT MODE ON' })} 🥾</div>}
     </>
   )
 }

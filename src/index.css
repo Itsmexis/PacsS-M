@@ -59,7 +59,17 @@ img { max-width: 100%; }
 .nav__inner { height: 100%; width: min(1100px, 100% - 3rem); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; }
 .nav__logo { font: 600 1.6rem var(--serif); color: var(--ink); text-decoration: none; }
 .nav__logo span { color: #4f7487; font-style: italic; }
-.nav__links { display: flex; align-items: center; gap: 1.6rem; }
+.nav__links { display: flex; align-items: center; gap: 1.6rem; margin-left: auto; }
+/* Sélecteur de langue : deux petits drapeaux */
+.langues { order: 3; display: flex; gap: .4rem; margin-left: 1.4rem; }
+.langues__drapeau {
+  display: block; width: 1.6rem; height: 1.1rem; padding: 0; border: 0; border-radius: 3px; overflow: hidden;
+  background: none; cursor: pointer; opacity: .4; filter: saturate(.6); transition: opacity .2s, filter .2s, box-shadow .2s;
+}
+.langues__drapeau svg { display: block; width: 100%; height: 100%; }
+.langues__drapeau:hover { opacity: .8; filter: none; }
+.langues__drapeau.is-active { opacity: 1; filter: none; box-shadow: 0 0 0 1.5px var(--fond), 0 0 0 2.5px var(--primaire); }
+.langues__drapeau:focus-visible { outline: 2px solid var(--primaire); outline-offset: 3px; }
 .nav__links > button { background: none; border: 0; font: 500 .92rem var(--sans); color: var(--ink); cursor: pointer; padding: 0; }
 .nav__links > button:hover { color: var(--accent); }
 .nav__burger { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
@@ -205,7 +215,9 @@ img { max-width: 100%; }
 
 /* Responsive */
 @media (max-width: 860px) {
-  .nav__burger { display: block; }
+  .nav__burger { display: block; order: 4; }
+  /* Drapeaux dans la barre, avec la place du bouton neige entre eux et le menu */
+  .langues { margin-left: auto; margin-right: 3.1rem; }
   .nav__links {
     position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; gap: 1.2rem;
     background: var(--fond); padding: 1.5rem; border-bottom: 1px solid var(--line); display: none;

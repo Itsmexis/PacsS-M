@@ -3,6 +3,7 @@ import plan from '../assets/plan-marche.webp'
 import { planSpots } from '../config.js'
 import Section from './Section.jsx'
 import Icone from './Icone.jsx'
+import { useLang } from '../i18n.jsx'
 
 // Permet à n'importe quel composant de sélectionner un point du plan
 export const selectSpot = (id) => {
@@ -20,6 +21,7 @@ function Pastille({ s }) {
 }
 
 export default function PlanMarche() {
+  const { t } = useLang()
   const [selected, setSelected] = useState(null) // clic : sélection persistante
   const [hovered, setHovered] = useState(null) // survol : aperçu
   const activeId = hovered ?? selected
@@ -57,8 +59,8 @@ export default function PlanMarche() {
           >
             <Pastille s={s} />
             <span>
-              <strong>{s.titre}</strong>
-              {s.detail && <span className="legende__detail"> · {s.detail}</span>}
+              <strong>{t(s.titre)}</strong>
+              {s.detail && <span className="legende__detail"> · {t(s.detail)}</span>}
             </span>
           </button>
         </li>
@@ -67,12 +69,12 @@ export default function PlanMarche() {
   )
 
   return (
-    <Section id="plan" title="Le plan du marché">
-      <p className="plan__aide">Touchez un stand sur le plan ou dans la légende pour le repérer.</p>
+    <Section id="plan" title={t({ fr: 'Le plan du marché', en: 'Market map' })}>
+      <p className="plan__aide">{t({ fr: 'Touchez un stand sur le plan ou dans la légende pour le repérer.', en: 'Tap a stall on the map or in the list to find it.' })}</p>
       <div className="plan">
         <div className="plan__stage">
           <div className={`plan__canvas ${active ? 'has-active' : ''}`} onClick={() => setSelected(null)}>
-            <img src={plan} alt="Plan du marché couvert Saint-Quentin" draggable="false" />
+            <img src={plan} alt={t({ fr: 'Plan du marché couvert Saint-Quentin', en: 'Map of the Saint-Quentin covered market' })} draggable="false" />
 
             {/* Projecteur : assombrit tout sauf le point actif */}
             <div
@@ -92,7 +94,7 @@ export default function PlanMarche() {
                 onClick={(e) => { e.stopPropagation(); toggle(s.id) }}
                 onMouseEnter={() => setHovered(s.id)}
                 onMouseLeave={() => setHovered(null)}
-                aria-label={s.titre}
+                aria-label={t(s.titre)}
               />
             ))}
 
@@ -103,18 +105,18 @@ export default function PlanMarche() {
                 style={{ left: `${active.x}%`, top: `${active.y}%`, '--c': active.couleur ?? 'var(--primaire)' }}
                 onClick={(e) => e.stopPropagation()}
               >
-                <strong><Icone nom={active.icone} taille={16} className="plan__bulle-icone" /> {active.titre}</strong>
-                {active.detail && <span className="plan__bulle-detail">{active.detail}</span>}
-                <p>{active.description}</p>
+                <strong><Icone nom={active.icone} taille={16} className="plan__bulle-icone" /> {t(active.titre)}</strong>
+                {active.detail && <span className="plan__bulle-detail">{t(active.detail)}</span>}
+                <p>{t(active.description)}</p>
               </div>
             )}
           </div>
-          <a className="plan__zoom" href={plan} target="_blank" rel="noreferrer">Agrandir ↗</a>
+          <a className="plan__zoom" href={plan} target="_blank" rel="noreferrer">{t({ fr: 'Agrandir', en: 'Enlarge' })} ↗</a>
         </div>
 
         <div className="legende">
           {legende('principal')}
-          <p className="legende__titre">Aussi sur place</p>
+          <p className="legende__titre">{t({ fr: 'Aussi sur place', en: 'Also at the market' })}</p>
           {legende('autre')}
         </div>
       </div>

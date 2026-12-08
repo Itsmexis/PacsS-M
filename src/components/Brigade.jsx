@@ -1,19 +1,23 @@
 import { Link } from 'react-router-dom'
 import { useBrigade } from '../useBrigade.js'
 import Section from './Section.jsx'
+import { useLang } from '../i18n.jsx'
 
 // Tableau d'honneur : invités qui sont là dès 11h (lu depuis la Google Sheet)
 export default function Brigade() {
   const { membres, personnes } = useBrigade()
+  const { t, lang } = useLang()
 
   return (
-    <Section id="brigade" title="La Brigade de 11h">
+    <Section id="brigade" title={t({ fr: 'La Brigade de 11h', en: 'The 11am Brigade' })}>
       <div className="brigade">
         {personnes > 0 ? (
           <>
             <div className="brigade__compteur">
               <span className="brigade__nombre">{personnes}</span>
-              <span>personne{personnes > 1 ? 's' : ''} engagée{personnes > 1 ? 's' : ''} à être là dès 11h</span>
+              <span>{lang === 'en'
+                ? `${personnes > 1 ? 'people' : 'person'} committed to being there from 11am`
+                : `personne${personnes > 1 ? 's' : ''} engagée${personnes > 1 ? 's' : ''} à être là dès 11h`}</span>
             </div>
             <ul className="brigade__liste">
               {membres.map((m, i) => (
@@ -24,9 +28,9 @@ export default function Brigade() {
             </ul>
           </>
         ) : (
-          <p className="brigade__vide">Soyez le premier ou la première à rejoindre la Brigade : rendez-vous au marché dès 11h pour tenir les tables.</p>
+          <p className="brigade__vide">{t({ fr: 'Soyez le premier ou la première à rejoindre la Brigade : rendez-vous au marché dès 11h pour tenir les tables.', en: 'Be the first to join the Brigade: meet us at the market from 11am to hold the tables.' })}</p>
         )}
-        <Link to="/questionnaire" className="btn">Rejoindre la Brigade</Link>
+        <Link to="/questionnaire" className="btn">{t({ fr: 'Rejoindre la Brigade', en: 'Join the Brigade' })}</Link>
       </div>
     </Section>
   )

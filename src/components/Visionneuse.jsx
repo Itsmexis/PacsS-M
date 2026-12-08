@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react'
+import { useLang } from '../i18n.jsx'
 
 // Affichage plein écran d'une photo, avec précédent / suivant (flèches, clavier, swipe)
 export default function Visionneuse({ photos, index, onChange, onClose }) {
+  const { t } = useLang()
   const touche = useRef(null)
   const n = photos.length
   const aller = (d) => onChange((index + d + n) % n)
@@ -44,11 +46,11 @@ export default function Visionneuse({ photos, index, onChange, onClose }) {
       </figure>
       {n > 1 && (
         <>
-          <button className="visionneuse__nav visionneuse__nav--prec" onClick={(e) => { e.stopPropagation(); aller(-1) }} aria-label="Photo précédente">‹</button>
-          <button className="visionneuse__nav visionneuse__nav--suiv" onClick={(e) => { e.stopPropagation(); aller(1) }} aria-label="Photo suivante">›</button>
+          <button className="visionneuse__nav visionneuse__nav--prec" onClick={(e) => { e.stopPropagation(); aller(-1) }} aria-label={t({ fr: 'Photo précédente', en: 'Previous photo' })}>‹</button>
+          <button className="visionneuse__nav visionneuse__nav--suiv" onClick={(e) => { e.stopPropagation(); aller(1) }} aria-label={t({ fr: 'Photo suivante', en: 'Next photo' })}>›</button>
         </>
       )}
-      <button className="visionneuse__fermer" onClick={onClose} aria-label="Fermer">×</button>
+      <button className="visionneuse__fermer" onClick={onClose} aria-label={t({ fr: 'Fermer', en: 'Close' })}>×</button>
     </div>
   )
 }

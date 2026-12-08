@@ -13,8 +13,10 @@ import Lieu from '../components/LieuLazy.jsx'
 import PlanMarche from '../components/PlanMarche.jsx'
 import Infos from '../components/Infos.jsx'
 import RsvpCta from '../components/RsvpCta.jsx'
+import { useLang } from '../i18n.jsx'
 
 export default function Home({ section }) {
+  const { t } = useLang()
   const { state } = useLocation()
   const cible = state?.scrollTo ?? section
   useEffect(() => {
@@ -28,7 +30,7 @@ export default function Home({ section }) {
         <div className="intro-bloc">
           <PhotoMairie />
           <div className="intro">
-            {couple.intro.split('\n').map((ligne) => <p key={ligne}>{ligne}</p>)}
+            {t(couple.intro).split('\n').map((ligne) => <p key={ligne}>{ligne}</p>)}
           </div>
         </div>
       </Section>

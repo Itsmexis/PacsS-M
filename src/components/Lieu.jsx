@@ -3,6 +3,7 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { lieu } from '../config.js'
 import Section from './Section.jsx'
+import { useLang } from '../i18n.jsx'
 
 const pin = L.divIcon({
   className: 'map-pin',
@@ -13,20 +14,21 @@ const pin = L.divIcon({
 })
 
 export default function Lieu() {
+  const { t } = useLang()
   const q = encodeURIComponent(`${lieu.lat},${lieu.lng}`)
   return (
-    <Section id="lieu" title="Comment venir" alt>
+    <Section id="lieu" title={t({ fr: 'Comment venir', en: 'Getting there' })} alt>
       <div className="lieu">
         <div className="lieu__text">
           <h3>{lieu.nom}</h3>
           <p className="lieu__adresse">{lieu.adresse}</p>
-          <p>{lieu.description}</p>
+          <p>{t(lieu.description)}</p>
           <div className="lieu__actions">
             <a className="btn btn--outline" href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noreferrer">
-              Itinéraire Google Maps
+              {t({ fr: 'Itinéraire Google Maps', en: 'Directions in Google Maps' })}
             </a>
             <a className="btn btn--outline" href={`https://waze.com/ul?ll=${q}&navigate=yes`} target="_blank" rel="noreferrer">
-              Ouvrir dans Waze
+              {t({ fr: 'Ouvrir dans Waze', en: 'Open in Waze' })}
             </a>
           </div>
         </div>

@@ -1,5 +1,5 @@
-export const formatDate = (iso, opts = {}) =>
-  new Date(iso).toLocaleDateString('fr-FR', {
+export const formatDate = (iso, opts = {}, lang = 'fr') =>
+  new Date(iso).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',

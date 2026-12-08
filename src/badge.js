@@ -1,7 +1,8 @@
 // Génère l'image du badge « Brigade de 11h » (1080×1080, PNG)
 import { couple } from './config.js'
 
-export async function genererBadge(prenom) {
+export async function genererBadge(prenom, lang = 'fr') {
+  const en = lang === 'en'
   await document.fonts.ready
   await Promise.all([
     document.fonts.load('600 150px "Cormorant Garamond"'),
@@ -50,12 +51,12 @@ export async function genererBadge(prenom) {
   ctx.fillStyle = '#c2511b'
   ctx.font = '600 34px Inter, sans-serif'
   ctx.letterSpacing = '10px'
-  ctx.fillText('MEMBRE OFFICIEL·LE DE LA', S / 2 + 5, 395)
+  ctx.fillText(en ? 'OFFICIAL MEMBER OF THE' : 'MEMBRE OFFICIEL·LE DE LA', S / 2 + 5, 395)
   ctx.letterSpacing = '0px'
 
   ctx.fillStyle = '#1c2f3d'
   ctx.font = '600 132px "Cormorant Garamond", Georgia, serif'
-  ctx.fillText('Brigade de 11h', S / 2, 525)
+  ctx.fillText(en ? '11am Brigade' : 'Brigade de 11h', S / 2, 525)
 
   // Prénom (réduit si trop long)
   let taille = 110
@@ -69,11 +70,11 @@ export async function genererBadge(prenom) {
 
   ctx.fillStyle = '#50697a'
   ctx.font = 'italic 400 44px "Cormorant Garamond", Georgia, serif'
-  ctx.fillText('« Les tables ne se gardent pas toutes seules. »', S / 2, 790)
+  ctx.fillText(en ? '“Tables don’t hold themselves.”' : '« Les tables ne se gardent pas toutes seules. »', S / 2, 790)
 
   ctx.fillStyle = '#1c2f3d'
   ctx.font = '500 30px Inter, sans-serif'
-  ctx.fillText(`PACS de ${couple.prenom1} & ${couple.prenom2} · 16 janvier · dès 11h`, S / 2, 900)
+  ctx.fillText(en ? `${couple.prenom1} & ${couple.prenom2}’s PACS · 16 January · from 11am` : `PACS de ${couple.prenom1} & ${couple.prenom2} · 16 janvier · dès 11h`, S / 2, 900)
   ctx.fillStyle = '#4f7487'
   ctx.font = '600 28px Inter, sans-serif'
   ctx.fillText('sm.de-wit.fr', S / 2, 950)

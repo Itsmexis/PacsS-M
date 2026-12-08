@@ -5,13 +5,12 @@ import { formatDate } from '../utils.js'
 
 const initial = {
   prenom: '', nom: '', email: '',
-  presence: '', avant1130: '', moitie: '', enfants: '0', babysitter: '', huitres: '', allergies: '',
+  avant1130: '', moitie: '', enfants: '0', babysitter: '', huitres: '', allergies: '',
 }
 
 async function send(data) {
   const payload = { ...data, envoyeLe: new Date().toISOString() }
-  // Champs sans objet quand on ne vient pas / sans enfants
-  if (data.presence === 'non') ['avant1130', 'moitie', 'enfants', 'babysitter', 'huitres', 'allergies'].forEach((k) => (payload[k] = ''))
+  // Pas d'enfants : la question babysitter est sans objet
   if (data.enfants === '0') payload.babysitter = ''
   if (!formEndpoint) {
     console.warn('VITE_FORM_ENDPOINT non configuré — réponse non envoyée :', payload)
@@ -66,18 +65,14 @@ export default function Questionnaire() {
     }
   }
 
-  const vient = data.presence === 'oui'
-
   if (status === 'done') {
     return (
       <section className="form-page">
         <div className="container container--narrow form-done">
           <p className="eyebrow">Merci {data.prenom} !</p>
-          <h1 className="section__title">{vient ? 'On a hâte de vous voir ⛷️' : 'Vous allez nous manquer 💛'}</h1>
+          <h1 className="section__title">On a hâte de vous voir ⛷️</h1>
           <p>
-            {vient
-              ? `C’est noté. Rendez-vous le ${formatDate(couple.date)}${data.avant1130 === 'oui' ? ', entre 11h et 11h30' : ''}. N’oubliez pas votre tenue après-ski !`
-              : 'Merci d’avoir pris le temps de répondre. On pensera à vous !'}
+            {`C’est noté. Rendez-vous le ${formatDate(couple.date)}${data.avant1130 === 'oui' ? ', entre 11h et 11h30' : ''}. N’oubliez pas votre tenue après-ski !`}
           </p>
           <Link to="/" className="btn">Retour à l’accueil</Link>
         </div>
@@ -107,9 +102,7 @@ export default function Questionnaire() {
 
           <fieldset>
             <legend>Le jour J</legend>
-            <OuiNon name="presence" label="Vous serez des nôtres ?" value={data.presence} onChange={set} oui="Oui, avec plaisir !" non="Non, malheureusement" />
-            {vient && (
-              <OuiNon
+            <OuiNon
                 name="avant1130"
                 label="On fait l’effort d’arriver avant 11h30 ?"
                 hint="Les tables ne se réservent pas : plus on est nombreux tôt, plus on en garde."
@@ -118,11 +111,8 @@ export default function Questionnaire() {
                 oui="Oui, on y sera 💪"
                 non="Non, on vous rejoint plus tard"
               />
-            )}
           </fieldset>
 
-          {vient && (
-            <>
               <fieldset>
                 <legend>Qui vient avec vous ?</legend>
                 <OuiNon name="moitie" label="Je viens accompagné·e de ma moitié" value={data.moitie} onChange={set} />
@@ -153,8 +143,6 @@ export default function Questionnaire() {
                   <textarea name="allergies" rows="2" value={data.allergies} onChange={set} placeholder="ex. fruits à coque, gluten… (laissez vide si aucune)" />
                 </label>
               </fieldset>
-            </>
-          )}
 
           {status === 'error' && (
             <p className="form-error">Oups, l’envoi a échoué. Réessayez ou écrivez-nous directement.</p>

@@ -70,12 +70,7 @@ export const faq = [
   { q: 'Je ne pourrai pas être là à 11h30, je viens quand même ?', r: 'Bien sûr ! Indiquez-le dans le questionnaire et rejoignez-nous quand vous pouvez : au marché, puis au bar.' },
   { q: 'Je ne suis pas sûr·e de pouvoir venir, je fais quoi ?', r: 'Répondez quand même au questionnaire, et écrivez-nous si ça change.' },
   { q: 'Puis-je venir accompagné·e ?', r: 'Oui, avec votre moitié ! Indiquez-le dans le questionnaire.' },
-  { q: 'Qui contacter le jour J ?', r: 'Nos témoins : Alex au 06 00 00 00 00 ou Sam au 06 00 00 00 00.' },
 ]
-
-export const contact = {
-  email: 'contact@exemple.fr',
-}
 
 // URL où sont envoyées les réponses du questionnaire.
 // Se règle dans un fichier .env : VITE_FORM_ENDPOINT=https://...

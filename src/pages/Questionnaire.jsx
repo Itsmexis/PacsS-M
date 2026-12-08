@@ -145,7 +145,7 @@ export default function Questionnaire() {
               </fieldset>
 
           {status === 'error' && (
-            <p className="form-error">Oups, l’envoi a échoué. Réessayez ou écrivez-nous directement.</p>
+            <p className="form-error">Oups, l’envoi a échoué. Réessayez dans un instant.</p>
           )}
           <button className="btn btn--block" disabled={status === 'sending'}>
             {status === 'sending' ? 'Envoi…' : 'Envoyer ma réponse'}

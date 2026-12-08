@@ -105,7 +105,7 @@ export default function Questionnaire() {
             <legend>Le jour J</legend>
             <OuiNon
                 name="avant1130"
-                label="On fait l’effort d’arriver avant 11h30 ?"
+                label="On fait l’effort d’arriver entre 11h et 11h30 ?"
                 hint="Les tables ne se réservent pas : plus on est nombreux tôt, plus on en garde. En bonus : un badge officiel de la Brigade de 11h 🎖️"
                 value={data.avant1130}
                 onChange={set}

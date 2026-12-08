@@ -1,14 +1,14 @@
 /**
- * Reçoit les réponses du questionnaire et les ajoute dans une Google Sheet.
+ * Reçoit les réponses du questionnaire (doPost) et alimente la page /#/stats (doGet).
  *
- * 1. Crée une Google Sheet vide → Extensions → Apps Script
- * 2. Colle ce code, enregistre
- * 3. Déployer → Nouveau déploiement → Type « Application Web »
- *    - Exécuter en tant que : Moi
- *    - Qui a accès : Tout le monde
- * 4. Copie l'URL (https://script.google.com/macros/s/.../exec)
- *    → VITE_FORM_ENDPOINT dans .env (local) ou secret GitHub (déploiement)
+ * MISE À JOUR d'un script déjà déployé :
+ * 1. Dans la Google Sheet → Extensions → Apps Script : remplace tout le code par celui-ci
+ * 2. Change STATS_KEY ci-dessous (c'est le mot de passe de la page stats)
+ * 3. Enregistre, puis Déployer → Gérer les déploiements → ✏️ (crayon) → Version : « Nouvelle version » → Déployer
+ *    ⚠️ Ne crée PAS un nouveau déploiement : l'URL changerait et le site ne la connaîtrait plus.
  */
+const STATS_KEY = 'change-moi'
+
 function doPost(e) {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]
   const data = e.parameter
@@ -21,5 +21,19 @@ function doPost(e) {
     }
   })
   sheet.appendRow(headers.map((h) => data[h] ?? ''))
-  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON)
+  return json({ ok: true })
+}
+
+function doGet(e) {
+  if (!e.parameter.key || e.parameter.key !== STATS_KEY) return json({ ok: false, error: 'unauthorized' })
+  const values = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0].getDataRange().getDisplayValues()
+  const [headers, ...rows] = values
+  const reponses = rows
+    .filter((r) => r.some((c) => c !== ''))
+    .map((r) => Object.fromEntries(headers.map((h, i) => [h, r[i]])))
+  return json({ ok: true, reponses })
+}
+
+function json(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON)
 }

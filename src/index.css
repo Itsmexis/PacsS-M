@@ -390,7 +390,7 @@ img { max-width: 100%; }
 }
 .collage__item:nth-child(3n + 2) { margin-top: 1.5rem; }
 .collage__item:hover, .collage__item:focus-visible { transform: rotate(0) scale(1.06); z-index: 2; box-shadow: 0 20px 40px rgba(47, 43, 39, .25); outline: none; }
-.collage__item img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.collage__item img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 35%; }
 .collage__legende { font: italic 1.1rem var(--serif); color: var(--ink); padding: .55rem .2rem .7rem; text-align: center; }
 .collage__item:not(:has(.collage__legende)) { padding-bottom: 2rem; }
 @keyframes collage-in { from { opacity: 0; transform: rotate(var(--r)) translateY(20px) scale(.95); } }

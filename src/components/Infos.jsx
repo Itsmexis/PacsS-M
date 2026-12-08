@@ -1,5 +1,6 @@
 import { infos } from '../config.js'
 import Section from './Section.jsx'
+import { selectSpot } from './PlanMarche.jsx'
 
 export default function Infos() {
   return (
@@ -10,6 +11,11 @@ export default function Infos() {
             <span className="card__icon" aria-hidden>{i.icone}</span>
             <h3>{i.titre}</h3>
             <p>{i.texte}</p>
+            {i.lien && (
+              <button className="card__lien" onClick={() => selectSpot(i.lien.spot)}>
+                {i.lien.label} →
+              </button>
+            )}
           </article>
         ))}
       </div>

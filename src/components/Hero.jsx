@@ -1,22 +1,56 @@
 import { Link } from 'react-router-dom'
-import { couple } from '../config.js'
+import { couple, lieu } from '../config.js'
 import { formatDate } from '../utils.js'
 import Countdown from './Countdown.jsx'
 import AddToCalendar from './AddToCalendar.jsx'
 
+// Les arches de la verrière du marché, en filigrane
+const Verriere = () => (
+  <svg className="hero__verriere" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    {[0, 1, 2, 3, 4].map((i) => (
+      <g key={i} transform={`translate(${i * 240} 0)`}>
+        <path d="M0 400 V180 A120 120 0 0 1 240 180 V400" />
+        <path d="M30 400 V185 A90 90 0 0 1 210 185 V400" />
+        <path d="M120 60 V400" />
+      </g>
+    ))}
+  </svg>
+)
+
 export default function Hero() {
+  const adresseCourte = lieu.adresse.split(',')[0].replace('boulevard', 'bd')
   return (
     <section className="hero" id="accueil">
-      <div className="hero__content">
-        <p className="eyebrow">Save the date</p>
-        <h1 className="hero__title">
-          {couple.prenom1} <span className="amp">&</span> {couple.prenom2}
-        </h1>
-        <p className="hero__subtitle">{couple.accroche}</p>
-        <p className="hero__date">{formatDate(couple.date)} · 11h</p>
-        <AddToCalendar />
-        <Countdown target={couple.date} />
-        <Link to="/questionnaire" className="btn">Répondre au questionnaire</Link>
+      <Verriere />
+      <div className="hero__inner">
+        <div className="hero__content">
+          <h1 className="hero__title">
+            <span>{couple.prenom1}</span>
+            <span><span className="amp">&</span> {couple.prenom2}</span>
+          </h1>
+          <p className="hero__subtitle">{couple.accroche}</p>
+          <div className="hero__actions">
+            <Link to="/questionnaire" className="btn btn--light">Répondre au questionnaire</Link>
+            <AddToCalendar />
+          </div>
+        </div>
+
+        <aside className="forfait" aria-label="L'essentiel du jour J">
+          <p className="forfait__bande">
+            <span>Forfait journée</span>
+            <span>Paris 10e</span>
+          </p>
+          <div className="forfait__corps">
+            <p className="forfait__date">{formatDate(couple.date)}</p>
+            <p className="forfait__heure">De 11h jusqu’au bout de la nuit</p>
+            <p className="forfait__lieu">
+              {lieu.nom}
+              <br />
+              {adresseCourte}
+            </p>
+            <Countdown target={couple.date} />
+          </div>
+        </aside>
       </div>
     </section>
   )

@@ -6,28 +6,24 @@ const diff = (target) => {
     jours: Math.floor(ms / 86400000),
     heures: Math.floor((ms / 3600000) % 24),
     minutes: Math.floor((ms / 60000) % 60),
-    secondes: Math.floor((ms / 1000) % 60),
     done: ms === 0,
   }
 }
 
+const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`
+
 export default function Countdown({ target }) {
   const [t, setT] = useState(() => diff(target))
   useEffect(() => {
-    const id = setInterval(() => setT(diff(target)), 1000)
+    const id = setInterval(() => setT(diff(target)), 15000)
     return () => clearInterval(id)
   }, [target])
 
-  if (t.done) return <p className="countdown__done">C'est aujourd'hui ! 🥂</p>
+  if (t.done) return <p className="countdown countdown--done">C’est aujourd’hui !</p>
 
   return (
-    <div className="countdown" aria-label="Compte à rebours">
-      {['jours', 'heures', 'minutes', 'secondes'].map((k) => (
-        <div key={k} className="countdown__item">
-          <span className="countdown__num">{String(t[k]).padStart(2, '0')}</span>
-          <span className="countdown__label">{k}</span>
-        </div>
-      ))}
-    </div>
+    <p className="countdown">
+      Plus que <strong>{pluriel(t.jours, 'jour')}</strong>, {t.heures} h et {t.minutes} min
+    </p>
   )
 }

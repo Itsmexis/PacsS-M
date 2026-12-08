@@ -455,6 +455,7 @@ img { max-width: 100%; }
 /* Mur photos */
 .mur__entete { text-align: center; max-width: 640px; margin: 0 auto 2.5rem; }
 .mur__intro { color: var(--muted); }
+.mur__icone { display: inline-block; color: var(--accent); margin-bottom: .5rem; }
 .mur__envoi { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: .75rem; margin-top: 1.5rem; }
 .mur__prenom { display: flex; flex-direction: column; gap: .35rem; text-align: left; font-size: .85rem; font-weight: 500; }
 .mur__prenom input { font: 400 1rem var(--sans); padding: .75rem .9rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; width: 200px; }
@@ -475,7 +476,7 @@ img { max-width: 100%; }
 
 /* 404 */
 .perdu { text-align: center; padding-top: 2rem; }
-.perdu__emoji { display: inline-block; font-size: 4.5rem; animation: perdu-glisse 2.8s ease-in-out infinite; }
+.perdu__emoji { display: inline-block; color: var(--accent); margin-bottom: 1rem; animation: perdu-glisse 2.8s ease-in-out infinite; }
 .perdu__texte { color: var(--muted); margin-bottom: 2rem; }
 @keyframes perdu-glisse { 0%, 100% { transform: translateX(-30px) rotate(-6deg); } 50% { transform: translateX(30px) rotate(6deg); } }
 @media (prefers-reduced-motion: reduce) { .perdu__emoji { animation: none; } }

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useBrigade } from '../useBrigade.js'
 import Section from './Section.jsx'
 
@@ -6,7 +7,7 @@ export default function Brigade() {
   const { membres, personnes } = useBrigade()
 
   return (
-    <Section id="brigade" eyebrow="Tableau d’honneur" title="La Brigade de 11h">
+    <Section id="brigade" title="La Brigade de 11h">
       <div className="brigade">
         <div className="brigade__compteur">
           <span className="brigade__nombre">{personnes}</span>
@@ -23,6 +24,7 @@ export default function Brigade() {
         ) : (
           <p className="brigade__vide">Personne encore… Soyez le ou la premier·e !</p>
         )}
+        <Link to="/questionnaire" className="btn">Rejoindre la Brigade</Link>
       </div>
     </Section>
   )

@@ -1,5 +1,5 @@
 import {
-  AlarmClock, Baby, Beer, CarFront, CookingPot, Croissant, Gift,
+  AlarmClock, Baby, Beer, Camera, CarFront, CookingPot, Croissant, Gift,
   MountainSnow, Salad, Shell, Toilet, Users, UtensilsCrossed, Wine,
 } from 'lucide-react'
 
@@ -18,7 +18,7 @@ const Olive = ({ size, strokeWidth }) => (
 const icones = {
   horloge: AlarmClock, ski: MountainSnow, enfants: Baby, voiture: CarFront, cadeau: Gift,
   tables: Users, vin: Wine, biere: Beer, italien: UtensilsCrossed, huitres: Shell, boulangerie: Croissant,
-  marrakech: CookingPot, libanais: Salad, tapas: Olive, toilettes: Toilet,
+  marrakech: CookingPot, photo: Camera, montagne: MountainSnow, libanais: Salad, tapas: Olive, toilettes: Toilet,
 }
 
 export default function Icone({ nom, className, style, taille = 36 }) {

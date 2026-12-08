@@ -19,7 +19,8 @@ export const rsvpDeadline = '2026-12-31'
 
 export const programme = [
   { heure: '11h00', titre: 'Rendez-vous au marché', texte: 'Mode happening : on prend les tables d’assaut. Soyez là dès 11h, au plus tard 11h30 !' },
-  { heure: '12h30', titre: 'Déjeuner', texte: 'On fait le tour des stands et on mange ensemble. Les retardataires nous rejoignent au fil de l’après-midi.' },
+  { heure: '11h30', titre: 'Premier drink', texte: 'On trinque tous ensemble ! 🥂' },
+  { heure: '12h00', titre: 'Déjeuner', texte: 'On fait le tour des stands et on mange ensemble. Les retardataires nous rejoignent au fil de l’après-midi.' },
   { heure: 'Apéro', titre: 'Direction le bar', texte: 'On continue la fête au bar. Adresse : TBD.' },
   { heure: 'Soirée', titre: "Jusqu'au bout de la nuit", texte: 'Pas d’heure de fin. On compte sur vous.' },
 ]

@@ -76,7 +76,7 @@ img { max-width: 100%; }
 .hero__title .amp { color: var(--terracotta); font-style: italic; }
 .hero__subtitle { font: italic 1.6rem var(--serif); color: var(--muted); margin: 1rem 0 .5rem; }
 .hero__date::first-letter { text-transform: uppercase; }
-.hero__date { letter-spacing: .08em; font-weight: 500; margin-bottom: 2rem; }
+.hero__date { letter-spacing: .08em; font-weight: 500; margin-bottom: .75rem; }
 
 .countdown { display: flex; justify-content: center; gap: clamp(.75rem, 3vw, 2rem); margin-bottom: 2.5rem; }
 .countdown__item { display: flex; flex-direction: column; min-width: 4.5rem; padding: .8rem .5rem; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255, 255, 255, .5); }
@@ -269,3 +269,22 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .plan__spot.is-active::after, .plan__bulle { animation: none; }
 }
+
+/* Ajouter au calendrier */
+.agenda { position: relative; display: inline-block; margin-bottom: 2rem; }
+.agenda__toggle {
+  font: 500 .85rem var(--sans); color: var(--sage-dark); background: rgba(255, 255, 255, .6);
+  border: 1px solid var(--line); border-radius: 999px; padding: .45rem 1rem; cursor: pointer; transition: background .2s;
+}
+.agenda__toggle:hover, .agenda__toggle[aria-expanded=true] { background: #fff; }
+.agenda__menu {
+  position: absolute; z-index: 20; top: calc(100% + .4rem); left: 50%; transform: translateX(-50%);
+  min-width: 13rem; display: flex; flex-direction: column; padding: .35rem; text-align: left;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 30px rgba(47, 43, 39, .15);
+  animation: bulle-in .18s ease-out;
+}
+.agenda__menu a, .agenda__menu button {
+  font: 500 .9rem var(--sans); color: var(--ink); text-decoration: none; background: none; border: 0;
+  text-align: left; padding: .6rem .8rem; border-radius: 8px; cursor: pointer;
+}
+.agenda__menu a:hover, .agenda__menu button:hover { background: var(--cream); }

@@ -440,3 +440,15 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .perdu__emoji { animation: none; } }
 .chargement { min-height: 70vh; }
 .lieu-attente { min-height: 640px; background: var(--sand); }
+
+/* Badge Brigade sous le compte à rebours */
+.countdown { margin-bottom: 1.25rem; }
+.hero__brigade {
+  display: inline-flex; align-items: center; gap: .3rem; margin: 0 auto 2.25rem; padding: .5rem 1.1rem;
+  font: 500 .9rem var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px;
+  cursor: pointer; box-shadow: 0 4px 14px rgba(47, 43, 39, .06); transition: transform .2s, border-color .2s;
+  font-variant-numeric: lining-nums;
+}
+.hero__brigade strong { color: var(--terracotta); }
+.hero__brigade:hover { transform: translateY(-2px); border-color: var(--terracotta); }
+.hero__content { display: flex; flex-direction: column; align-items: center; }

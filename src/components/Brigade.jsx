@@ -1,24 +1,10 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { formEndpoint } from '../config.js'
+import { useBrigade } from '../useBrigade.js'
 import Section from './Section.jsx'
 
 // Tableau d'honneur : invités qui arrivent avant 11h30 (lu depuis la Google Sheet)
 export default function Brigade() {
-  // La section est toujours visible ; la liste se remplit dès que le script Google répond
-  const [membres, setMembres] = useState([])
-
-  useEffect(() => {
-    if (!formEndpoint) return
-    fetch(`${formEndpoint}?action=brigade`)
-      .then((r) => r.json())
-      .then((j) => {
-        if (j.ok && Array.isArray(j.membres)) setMembres(j.membres)
-        else console.warn('Brigade : réponse inattendue du script Google', j)
-      })
-      .catch((err) => console.warn('Brigade : script Google injoignable', err))
-  }, [])
-  const personnes = membres.reduce((n, m) => n + (m.moitie ? 2 : 1), 0)
+  const { membres, personnes } = useBrigade()
 
   return (
     <Section id="brigade" eyebrow="Tableau d’honneur" title="La Brigade de 11h">

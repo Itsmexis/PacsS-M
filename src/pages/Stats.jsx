@@ -4,6 +4,13 @@ import { computeStats } from '../stats.js'
 
 const STORAGE = 'pacs-stats-key'
 
+const ERREURS = {
+  doget: 'Le script Google n’a pas de fonction doGet : colle le nouveau code, puis Déployer → Gérer les déploiements → ✏️ → Nouvelle version.',
+  nonjson: 'Le script Google ne renvoie pas de JSON : as-tu bien déployé une « Nouvelle version » après avoir collé le code ?',
+  acces: 'Le script Google refuse l’accès : dans Déployer → Gérer les déploiements, « Qui a accès » doit être « Tout le monde ».',
+  inconnue: '',
+}
+
 function Tuile({ valeur, label, detail }) {
   return (
     <div className="stat">
@@ -23,9 +30,22 @@ export default function Stats() {
 
   const charger = useCallback(async (k) => {
     setState({ status: 'loading' })
+    let res
     try {
-      const res = await fetch(`${formEndpoint}?key=${encodeURIComponent(k)}`)
-      const json = await res.json()
+      res = await fetch(`${formEndpoint}?key=${encodeURIComponent(k)}`)
+    } catch (err) {
+      console.error(err)
+      return setState({ status: 'error', raison: 'acces' })
+    }
+    try {
+      const texte = await res.text()
+      let json
+      try {
+        json = JSON.parse(texte)
+      } catch {
+        console.error('Réponse non JSON du script :', texte.slice(0, 500))
+        return setState({ status: 'error', raison: /doGet/i.test(texte) ? 'doget' : 'nonjson' })
+      }
       if (!json.ok) {
         localStorage.removeItem(STORAGE)
         setKey('')
@@ -35,7 +55,7 @@ export default function Stats() {
       setState({ status: 'ok', stats: computeStats(json.reponses), maj: new Date() })
     } catch (err) {
       console.error(err)
-      setState({ status: 'error' })
+      setState({ status: 'error', raison: 'inconnue' })
     }
   }, [])
 
@@ -65,9 +85,12 @@ export default function Stats() {
   if (state.status !== 'ok') {
     return (
       <Page>
-        {state.status === 'error'
-          ? <p className="form-error">Impossible de charger les réponses. <button className="link" onClick={() => charger(key)}>Réessayer</button></p>
-          : <p>Chargement…</p>}
+        {state.status === 'error' ? (
+          <div className="form-error">
+            <p>Impossible de charger les réponses. {ERREURS[state.raison]}</p>
+            <p><button className="link" onClick={() => charger(key)}>Réessayer</button></p>
+          </div>
+        ) : <p>Chargement…</p>}
       </Page>
     )
   }

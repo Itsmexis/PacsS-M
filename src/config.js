@@ -33,6 +33,12 @@ export const lieu = {
 
 export const infos = [
   {
+    icone: '📍',
+    titre: 'Où nous trouver ?',
+    texte: 'Nos tables sont en partie haute du marché, à côté de l’Italien. Vous arrivez en cours de route ? Suivez le plan.',
+    lien: { label: 'Voir nos tables sur le plan', spot: 'tables' },
+  },
+  {
     icone: '🚇',
     titre: 'Venir en transports',
     texte: 'Métro Gare de l’Est (lignes 4, 5, 7), Château-d’Eau (4) ou Poissonnière (7). RER B, D et E : Gare du Nord / Magenta, à 5 min à pied.',
@@ -80,22 +86,26 @@ export const contact = {
 // (Google Apps Script → voir docs/google-apps-script.gs, ou Formspree)
 export const formEndpoint = import.meta.env.VITE_FORM_ENDPOINT || ''
 
-// Légende du plan du marché (src/assets/plan-marche.webp)
-export const planLegende = {
-  principaux: [
-    { couleur: '#e4572e', icone: '🪑', titre: 'Nos tables', detail: 'Espace de convivialité, partie haute' },
-    { couleur: '#8c1c3a', icone: '🍷', titre: 'Vin', detail: 'Vitis Vinifera' },
-    { couleur: '#c07f12', icone: '🍺', titre: 'Bière', detail: 'Brasserie' },
-    { couleur: '#1f7a45', icone: '🍝', titre: 'Italien' },
-    { couleur: '#2f6fb5', icone: '🦪', titre: 'Huîtres' },
-    { couleur: '#9a5a2e', icone: '🥖', titre: 'Boulangerie' },
-    { couleur: '#7b5cd6', icone: '🧸', titre: 'Table enfants', detail: 'Au bout de l’Italien, à côté de nos tables', contour: true },
-  ],
-  autres: [
-    { icone: '🥘', titre: 'Marrakech' },
-    { icone: '🧆', titre: 'Libanais' },
-    { icone: '🫒', titre: 'Tapas' },
-    { icone: '🍕', titre: 'Pizza' },
-    { icone: '🚻', titre: 'Toilettes', detail: 'Près de l’entrée du bas' },
-  ],
-}
+// Plan interactif du marché (src/assets/plan-marche.webp, 1370×2000)
+// x / y = centre du point sur l'image, en % ; w / h = taille de la zone cliquable, en %
+export const planSpots = [
+  { id: 'tables', groupe: 'principal', couleur: '#e4572e', icone: '🪑', titre: 'Nos tables', detail: 'Espace de convivialité, partie haute',
+    description: 'C’est notre QG toute la journée. Posez-vous, on vous y attend !', x: 29.9, y: 46.5, w: 13.2, h: 15.2, forme: 'rect' },
+  { id: 'vin', groupe: 'principal', couleur: '#8c1c3a', icone: '🍷', titre: 'Vin', detail: 'Vitis Vinifera',
+    description: 'Le caviste du marché, juste à côté de nos tables.', x: 42.8, y: 43.9, w: 9, h: 6.2 },
+  { id: 'biere', groupe: 'principal', couleur: '#c07f12', icone: '🍺', titre: 'Bière', detail: 'Brasserie',
+    description: 'Pression et bières artisanales.', x: 58.9, y: 41.9, w: 9, h: 6.2 },
+  { id: 'italien', groupe: 'principal', couleur: '#1f7a45', icone: '🍝', titre: 'Italien',
+    description: 'Pâtes fraîches et antipasti, en haut à gauche.', x: 30.4, y: 30.8, w: 9, h: 6.2 },
+  { id: 'huitres', groupe: 'principal', couleur: '#2f6fb5', icone: '🦪', titre: 'Huîtres',
+    description: 'Huîtres et fruits de mer, côté entrée du haut.', x: 54.9, y: 19.8, w: 9, h: 6.2 },
+  { id: 'boulangerie', groupe: 'principal', couleur: '#9a5a2e', icone: '🥖', titre: 'Boulangerie',
+    description: 'Pain, viennoiseries et douceurs.', x: 42.5, y: 35.9, w: 9, h: 6.2 },
+  { id: 'enfants', groupe: 'principal', couleur: '#7b5cd6', icone: '🧸', titre: 'Table enfants', detail: 'Au bout de l’Italien, à côté de nos tables',
+    description: 'Coloriages et jeux pour les plus petits, sous l’œil des parents.', x: 21.9, y: 36.9, w: 17, h: 3.8, contour: true, forme: 'pilule' },
+  { id: 'marrakech', groupe: 'autre', icone: '🥘', titre: 'Marrakech', description: 'Couscous et tajines.', x: 42.6, y: 75.4, w: 5, h: 3.4 },
+  { id: 'libanais', groupe: 'autre', icone: '🧆', titre: 'Libanais', description: 'Mezzés, falafels et houmous.', x: 33.5, y: 69.3, w: 5, h: 3.4 },
+  { id: 'tapas', groupe: 'autre', icone: '🫒', titre: 'Tapas', description: 'Pour grignoter à l’espagnole.', x: 47.6, y: 70.6, w: 5, h: 3.4 },
+  { id: 'toilettes', groupe: 'autre', icone: '🚻', titre: 'Toilettes', detail: 'Près de l’entrée du bas',
+    description: 'Tout en bas du marché, à côté de l’entrée boulevard de Magenta.', x: 69.9, y: 96.1, w: 5, h: 3.4 },
+]

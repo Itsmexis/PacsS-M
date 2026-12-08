@@ -388,7 +388,7 @@ img { max-width: 100%; }
 .brigade__liste { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
 .brigade__membre { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .45rem 1rem; font-weight: 500; animation: bulle-in .3s ease-out both; }
 .brigade__plus { color: var(--primaire-fonce); font-weight: 600; }
-.brigade__vide { color: var(--muted); font-style: italic; margin: 0; }
+.brigade__vide { font: italic clamp(1.25rem, 2.5vw, 1.5rem)/1.45 var(--serif); color: var(--ink); max-width: 34ch; margin: 0; }
 
 .badge { margin: 3rem auto; padding: 2rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
 .badge__titre { font-size: clamp(1.6rem, 4vw, 2.2rem); }

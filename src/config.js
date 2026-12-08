@@ -30,7 +30,7 @@ export const essentiels = [
   {
     icone: 'horloge',
     titre: 'Mode happening : dès 11h',
-    lien: { label: 'Rejoindre la Brigade de 11h 🎖️', to: '/questionnaire' },
+    lien: { label: 'Rejoindre la Brigade', to: '/questionnaire' },
     texte: 'Les tables ne se réservent pas au marché, c’est interdit. Alors on fait ça en happening : on a besoin d’un maximum de monde dès 11h pour occuper les tables. Les autres nous rejoindront au fil de la journée.',
   },
   {

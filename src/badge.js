@@ -14,16 +14,16 @@ export async function genererBadge(prenom) {
   const ctx = c.getContext('2d')
 
   // Fond
-  ctx.fillStyle = '#faf6ef'
+  ctx.fillStyle = '#f5f8f9'
   ctx.fillRect(0, 0, S, S)
   const g1 = ctx.createRadialGradient(150, 160, 0, 150, 160, 520)
-  g1.addColorStop(0, 'rgba(122,139,111,.30)')
-  g1.addColorStop(1, 'rgba(122,139,111,0)')
+  g1.addColorStop(0, 'rgba(156,185,198,.35)')
+  g1.addColorStop(1, 'rgba(156,185,198,0)')
   ctx.fillStyle = g1
   ctx.fillRect(0, 0, S, S)
   const g2 = ctx.createRadialGradient(930, 940, 0, 930, 940, 520)
-  g2.addColorStop(0, 'rgba(192,113,79,.26)')
-  g2.addColorStop(1, 'rgba(192,113,79,0)')
+  g2.addColorStop(0, 'rgba(194,81,27,.16)')
+  g2.addColorStop(1, 'rgba(194,81,27,0)')
   ctx.fillStyle = g2
   ctx.fillRect(0, 0, S, S)
 
@@ -35,25 +35,25 @@ export async function genererBadge(prenom) {
   }
 
   // Cadre façon écusson
-  ctx.strokeStyle = '#c0714f'
+  ctx.strokeStyle = '#c2511b'
   ctx.lineWidth = 6
   roundRect(ctx, 60, 60, S - 120, S - 120, 48); ctx.stroke()
-  ctx.strokeStyle = '#e2d8c8'
+  ctx.strokeStyle = '#d3e0e6'
   ctx.lineWidth = 2
   roundRect(ctx, 84, 84, S - 168, S - 168, 36); ctx.stroke()
 
   ctx.textAlign = 'center'
-  ctx.fillStyle = '#2f2b27'
+  ctx.fillStyle = '#1c2f3d'
   ctx.font = '140px serif'
   ctx.fillText('⛷️', S / 2, 300)
 
-  ctx.fillStyle = '#c0714f'
+  ctx.fillStyle = '#c2511b'
   ctx.font = '600 34px Inter, sans-serif'
   ctx.letterSpacing = '10px'
   ctx.fillText('MEMBRE OFFICIEL·LE DE LA', S / 2 + 5, 395)
   ctx.letterSpacing = '0px'
 
-  ctx.fillStyle = '#2f2b27'
+  ctx.fillStyle = '#1c2f3d'
   ctx.font = '600 132px "Cormorant Garamond", Georgia, serif'
   ctx.fillText('Brigade de 11h', S / 2, 525)
 
@@ -64,17 +64,17 @@ export async function genererBadge(prenom) {
     taille -= 6
     ctx.font = `italic 400 ${taille}px "Cormorant Garamond", Georgia, serif`
   }
-  ctx.fillStyle = '#56664c'
+  ctx.fillStyle = '#1f3a4d'
   ctx.fillText(prenom, S / 2, 680)
 
-  ctx.fillStyle = '#6f675e'
+  ctx.fillStyle = '#50697a'
   ctx.font = 'italic 400 44px "Cormorant Garamond", Georgia, serif'
   ctx.fillText('« Les tables ne se gardent pas toutes seules. »', S / 2, 790)
 
-  ctx.fillStyle = '#2f2b27'
+  ctx.fillStyle = '#1c2f3d'
   ctx.font = '500 30px Inter, sans-serif'
   ctx.fillText(`PACS de ${couple.prenom1} & ${couple.prenom2} · 16 janvier · dès 11h`, S / 2, 900)
-  ctx.fillStyle = '#7a8b6f'
+  ctx.fillStyle = '#4f7487'
   ctx.font = '600 28px Inter, sans-serif'
   ctx.fillText('sm.de-wit.fr', S / 2, 950)
 

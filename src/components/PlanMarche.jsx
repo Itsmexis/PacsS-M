@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import plan from '../assets/plan-marche.webp'
-import { lieu, planSpots } from '../config.js'
+import { planSpots } from '../config.js'
 import Section from './Section.jsx'
+import Icone from './Icone.jsx'
 
 // Permet à n'importe quel composant de sélectionner un point du plan
 export const selectSpot = (id) => {
@@ -11,12 +12,10 @@ export const selectSpot = (id) => {
 
 function Pastille({ s }) {
   const style = s.couleur
-    ? s.contour ? { borderColor: s.couleur, background: '#efeafc' } : { background: s.couleur }
+    ? s.contour ? { borderColor: s.couleur, background: '#efeafc', color: s.couleur } : { background: s.couleur, color: '#fff' }
     : undefined
   return (
-    <span className={`legende__pastille ${s.couleur ? '' : 'legende__pastille--neutre'}`} style={style} aria-hidden>
-      {s.icone}
-    </span>
+    <Icone nom={s.icone} taille={18} className={`legende__pastille ${s.couleur ? '' : 'legende__pastille--neutre'}`} style={style} />
   )
 }
 
@@ -68,7 +67,7 @@ export default function PlanMarche() {
   )
 
   return (
-    <Section id="plan" eyebrow={`${lieu.nom} · 85 bis bd de Magenta`} title="Le plan du marché">
+    <Section id="plan" title="Le plan du marché">
       <p className="plan__aide">Touchez un stand sur le plan ou dans la légende pour le repérer.</p>
       <div className="plan">
         <div className="plan__stage">
@@ -88,7 +87,7 @@ export default function PlanMarche() {
                 className={`plan__spot plan__spot--${s.forme ?? 'rond'} ${activeId === s.id ? 'is-active' : ''}`}
                 style={{
                   left: `${s.x}%`, top: `${s.y}%`, width: `${s.w}%`, height: `${s.h}%`,
-                  '--c': s.couleur ?? 'var(--sage)',
+                  '--c': s.couleur ?? 'var(--primaire)',
                 }}
                 onClick={(e) => { e.stopPropagation(); toggle(s.id) }}
                 onMouseEnter={() => setHovered(s.id)}
@@ -101,10 +100,10 @@ export default function PlanMarche() {
               <div
                 key={active.id}
                 className={`plan__bulle ${active.x > 50 ? 'plan__bulle--gauche' : ''} ${active.y > 85 ? 'plan__bulle--haut' : ''} ${active.y > 50 ? 'is-bas' : 'is-haut'}`}
-                style={{ left: `${active.x}%`, top: `${active.y}%`, '--c': active.couleur ?? 'var(--sage)' }}
+                style={{ left: `${active.x}%`, top: `${active.y}%`, '--c': active.couleur ?? 'var(--primaire)' }}
                 onClick={(e) => e.stopPropagation()}
               >
-                <strong>{active.icone} {active.titre}</strong>
+                <strong><Icone nom={active.icone} taille={16} className="plan__bulle-icone" /> {active.titre}</strong>
                 {active.detail && <span className="plan__bulle-detail">{active.detail}</span>}
                 <p>{active.description}</p>
               </div>

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { formEndpoint } from '../config.js'
 import { envoyerPhoto, listerPhotos, urlDrive } from '../photos.js'
 import Visionneuse from '../components/Visionneuse.jsx'
+import Icone from '../components/Icone.jsx'
 
 const STORAGE = 'pacs-prenom'
 const ACTUALISATION = 20000 // le mur se met à jour tout seul toutes les 20 s
@@ -55,8 +56,9 @@ export default function Photos() {
     <section className="form-page">
       <div className="container">
         <div className="mur__entete">
+          <Icone nom="photo" taille={40} className="mur__icone" />
           <p className="eyebrow">En direct</p>
-          <h1 className="section__title">Le mur photos 📸</h1>
+          <h1 className="section__title">Le mur photos</h1>
           <p className="mur__intro">Partagez vos plus belles photos de la journée : elles apparaissent ici pour tout le monde.</p>
 
           <div className="mur__envoi">

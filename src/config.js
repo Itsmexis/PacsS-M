@@ -53,17 +53,6 @@ export const lieu = {
 
 export const infos = [
   {
-    icone: '📍',
-    titre: 'Où nous trouver ?',
-    texte: 'Nos tables sont en partie haute du marché, à côté de l’Italien. Vous arrivez en cours de route ? Suivez le plan.',
-    lien: { label: 'Voir nos tables sur le plan', spot: 'tables' },
-  },
-  {
-    icone: '🚇',
-    titre: 'Venir en transports',
-    texte: 'Métro Gare de l’Est (lignes 4, 5, 7), Château-d’Eau (4) ou Poissonnière (7). RER B, D et E : Gare du Nord / Magenta, à 5 min à pied.',
-  },
-  {
     icone: '🚗',
     titre: 'En voiture',
     texte: 'Franchement, évitez : le stationnement est compliqué et on va trinquer. Parkings les plus proches : Gare de l’Est et Gare du Nord.',

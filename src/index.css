@@ -329,3 +329,60 @@ img { max-width: 100%; }
 .stats__table th, .stats__table td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .stats__table th { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); background: var(--cream); white-space: nowrap; }
 .stats__table tr:last-child td { border-bottom: 0; }
+
+/* Neige + easter egg */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.neige { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1500; }
+.neige__toggle {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 1600; width: 2.8rem; height: 2.8rem; border-radius: 50%;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .9); font-size: 1.2rem; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(47, 43, 39, .12); filter: grayscale(1) opacity(.6); transition: filter .2s, transform .2s;
+}
+.neige__toggle.is-on { filter: none; }
+.neige__toggle:hover { transform: rotate(30deg); }
+.neige__toast {
+  position: fixed; left: 50%; top: 5.5rem; transform: translateX(-50%); z-index: 1600;
+  background: var(--ink); color: var(--cream); font-weight: 600; letter-spacing: .08em; padding: .8rem 1.4rem; border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25); animation: bulle-in .25s ease-out; white-space: nowrap;
+}
+.nav__page { font: 500 .92rem var(--sans); color: var(--ink); text-decoration: none; }
+.nav__page:hover { color: var(--terracotta); }
+
+/* Brigade de 11h */
+.brigade { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; margin-top: 1.5rem; }
+.brigade__compteur { display: flex; align-items: baseline; gap: .8rem; font-size: 1.1rem; color: var(--muted); }
+.brigade__nombre { font: 600 4rem/1 var(--serif); color: var(--terracotta); }
+.brigade__liste { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.brigade__membre { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .45rem 1rem; font-weight: 500; animation: bulle-in .3s ease-out both; }
+.brigade__plus { color: var(--sage-dark); font-weight: 600; }
+.brigade__vide { color: var(--muted); font-style: italic; margin: 0; }
+
+.badge { margin: 3rem auto; padding: 2rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.badge__titre { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.badge__texte { color: var(--muted); }
+.badge__img { display: block; width: min(420px, 100%); aspect-ratio: 1; margin: 1.5rem auto; border-radius: 18px; box-shadow: 0 16px 40px rgba(47, 43, 39, .18); }
+.badge__img--vide { background: var(--sand); }
+.badge__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+
+/* Placeholder photos */
+.placeholder { text-align: center; }
+.placeholder__texte { color: var(--muted); font-size: 1.1rem; }
+.placeholder__grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 2.5rem 0; }
+.placeholder__grille span { aspect-ratio: 1; border-radius: 12px; background: linear-gradient(110deg, var(--sand) 40%, #f7f1e8 50%, var(--sand) 60%) 0 0 / 300% 100%; animation: shimmer 2.4s linear infinite; }
+@keyframes shimmer { to { background-position: -150% 0; } }
+
+/* Photo de la mairie (polaroid) */
+.intro-bloc { display: flex; align-items: center; justify-content: center; gap: clamp(2rem, 5vw, 4rem); }
+.intro-bloc:has(.polaroid) .intro { text-align: left; max-width: 560px; margin: 0; }
+.polaroid {
+  flex: none; width: min(420px, 100%); margin: 0; padding: .9rem .9rem 0; background: #fff;
+  box-shadow: 0 18px 40px rgba(47, 43, 39, .18); transform: rotate(-3deg); transition: transform .3s;
+}
+.polaroid:hover { transform: rotate(0) scale(1.02); }
+.polaroid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 30% 70%; }
+.polaroid figcaption { font: italic 1.35rem var(--serif); text-align: center; padding: .8rem 0 1rem; color: var(--ink); }
+@media (max-width: 860px) {
+  .intro-bloc { flex-direction: column; }
+  .intro-bloc:has(.polaroid) .intro { text-align: center; }
+  .polaroid { width: min(340px, 90%); }
+}

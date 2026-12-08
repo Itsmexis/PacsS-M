@@ -5,6 +5,8 @@ import { scrollToId } from '../utils.js'
 import Hero from '../components/Hero.jsx'
 import Section from '../components/Section.jsx'
 import Essentiels from '../components/Essentiels.jsx'
+import PhotoMairie from '../components/PhotoMairie.jsx'
+import Brigade from '../components/Brigade.jsx'
 import Programme from '../components/Programme.jsx'
 import Lieu from '../components/Lieu.jsx'
 import PlanMarche from '../components/PlanMarche.jsx'
@@ -22,11 +24,15 @@ export default function Home() {
     <>
       <Hero />
       <Section id="intro" alt>
-        <div className="intro">
-          {couple.intro.split('\n').map((ligne) => <p key={ligne}>{ligne}</p>)}
+        <div className="intro-bloc">
+          <PhotoMairie />
+          <div className="intro">
+            {couple.intro.split('\n').map((ligne) => <p key={ligne}>{ligne}</p>)}
+          </div>
         </div>
       </Section>
       <Essentiels />
+      <Brigade />
       <Programme />
       <Lieu />
       <PlanMarche />

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { couple, rsvpDeadline, formEndpoint } from '../config.js'
 import { formatDate } from '../utils.js'
+import BrigadeBadge from '../components/BrigadeBadge.jsx'
 
 const initial = {
   prenom: '', nom: '',
@@ -74,6 +75,7 @@ export default function Questionnaire() {
           <p>
             {`C’est noté. Rendez-vous le ${formatDate(couple.date)}${data.avant1130 === 'oui' ? ', entre 11h et 11h30' : ''}. N’oubliez pas votre tenue après-ski !`}
           </p>
+          {data.avant1130 === 'oui' && <BrigadeBadge prenom={data.prenom.trim()} />}
           <Link to="/" className="btn">Retour à l’accueil</Link>
         </div>
       </section>
@@ -104,11 +106,12 @@ export default function Questionnaire() {
             <OuiNon
                 name="avant1130"
                 label="On fait l’effort d’arriver avant 11h30 ?"
-                hint="Les tables ne se réservent pas : plus on est nombreux tôt, plus on en garde."
+                hint="Les tables ne se réservent pas : plus on est nombreux tôt, plus on en garde. En bonus : un badge officiel de la Brigade de 11h 🎖️"
                 value={data.avant1130}
                 onChange={set}
                 oui="Oui, on y sera 💪"
                 non="Non, on vous rejoint plus tard"
+                
               />
           </fieldset>
 

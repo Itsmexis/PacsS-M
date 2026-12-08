@@ -25,6 +25,9 @@ function doPost(e) {
 }
 
 function doGet(e) {
+  // Public : tableau d'honneur de la Brigade de 11h (prénom + initiale seulement)
+  if (e.parameter.action === 'brigade') return json({ ok: true, membres: brigade() })
+
   if (!e.parameter.key || e.parameter.key !== STATS_KEY) return json({ ok: false, error: 'unauthorized' })
   const values = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0].getDataRange().getDisplayValues()
   const [headers, ...rows] = values
@@ -32,6 +35,26 @@ function doGet(e) {
     .filter((r) => r.some((c) => c !== ''))
     .map((r) => Object.fromEntries(headers.map((h, i) => [h, r[i]])))
   return json({ ok: true, reponses })
+}
+
+function brigade() {
+  const values = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0].getDataRange().getDisplayValues()
+  const [headers, ...rows] = values
+  const col = (nom) => headers.indexOf(nom)
+  const parPersonne = new Map()
+  rows.forEach((r) => {
+    const prenom = String(r[col('prenom')] || '').trim()
+    const nom = String(r[col('nom')] || '').trim()
+    if (!prenom) return
+    // Même personne qui répond deux fois : on garde sa dernière réponse
+    parPersonne.set((prenom + ' ' + nom).toLowerCase(), {
+      prenom,
+      initiale: nom ? nom[0].toUpperCase() + '.' : '',
+      moitie: String(r[col('moitie')]).toLowerCase() === 'oui',
+      brigade: String(r[col('avant1130')]).toLowerCase() === 'oui',
+    })
+  })
+  return [...parPersonne.values()].filter((m) => m.brigade).map(({ prenom, initiale, moitie }) => ({ prenom, initiale, moitie }))
 }
 
 function json(obj) {

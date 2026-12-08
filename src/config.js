@@ -3,57 +3,54 @@
 // ─────────────────────────────────────────────────────────────
 
 export const couple = {
-  prenom1: 'S.',
-  prenom2: 'M.',
+  prenom1: 'Sophie',
+  prenom2: 'Mike',
   // Date et heure de début de la fête (heure locale)
-  date: '2027-06-19T16:00:00',
+  date: '2027-01-16T11:00:00',
   accroche: 'On se pacse — et on veut fêter ça avec vous.',
   intro:
     "Après quelques années à partager le même canapé, on officialise. Pas de grande cérémonie, juste une belle journée entourés des gens qu'on aime. Venez comme vous êtes, repartez avec de beaux souvenirs.",
 }
 
 // Date limite de réponse au questionnaire
-export const rsvpDeadline = '2027-04-30'
+export const rsvpDeadline = '2026-12-31'
 
 export const programme = [
-  { heure: '16h00', titre: 'Accueil des invités', texte: 'Arrivée, verre de bienvenue et retrouvailles.' },
-  { heure: '17h00', titre: 'Le moment officiel', texte: 'Quelques mots, quelques larmes (peut-être), beaucoup de sourires.' },
-  { heure: '18h00', titre: 'Cocktail', texte: 'Apéritif dans le jardin, jeux et photos.' },
-  { heure: '20h30', titre: 'Dîner', texte: 'On passe à table.' },
-  { heure: '23h00', titre: 'Soirée dansante', texte: "Jusqu'au bout de la nuit." },
-  { heure: 'Dim. 11h', titre: 'Brunch du lendemain', texte: 'Pour ceux qui restent, café et viennoiseries.' },
+  { heure: '11h00', titre: 'Rendez-vous au marché', texte: 'On se retrouve au marché couvert Saint-Quentin pour trinquer.' },
+  { heure: '12h30', titre: 'Déjeuner', texte: 'On fait le tour des stands et on mange ensemble.' },
+  { heure: 'Après-midi', titre: 'Direction le bar', texte: 'On continue la fête au bar (adresse donnée sur place).' },
+  { heure: 'Soirée', titre: "Jusqu'au bout de la nuit", texte: 'Pas d’heure de fin. On compte sur vous.' },
 ]
 
 export const lieu = {
-  nom: 'Domaine des Tilleuls',
-  adresse: '12 chemin des Tilleuls, 77000 Melun',
-  // Coordonnées GPS (clic droit sur Google Maps → copier les coordonnées)
-  lat: 48.5394,
-  lng: 2.6556,
-  zoom: 14,
-  description: "Une grande maison avec jardin, à 45 min de Paris. Le parking est sur place, l'entrée se fait par le portail vert.",
+  nom: 'Marché couvert Saint-Quentin',
+  adresse: '85 bis boulevard de Magenta, 75010 Paris',
+  lat: 48.8784,
+  lng: 2.3557,
+  zoom: 15,
+  description: 'Un marché couvert du XIXe siècle, à deux pas de la gare de l’Est. On vous attend à l’intérieur.',
 }
 
 export const infos = [
   {
-    icone: '🚗',
-    titre: 'Venir en voiture',
-    texte: "Parking gratuit sur place (40 places). Suivez les panneaux « S & M » depuis l'entrée du village.",
+    icone: '🚇',
+    titre: 'Venir en transports',
+    texte: 'Métro Gare de l’Est (lignes 4, 5, 7), Château-d’Eau (4) ou Poissonnière (7). RER B, D et E : Gare du Nord / Magenta, à 5 min à pied.',
   },
   {
-    icone: '🚆',
-    titre: 'Venir en train',
-    texte: "Gare de Melun (RER D / Transilien R), puis 10 min en taxi. Indiquez-le dans le questionnaire, on organise des navettes.",
+    icone: '🚗',
+    titre: 'En voiture',
+    texte: 'Franchement, évitez : le stationnement est compliqué et on va trinquer. Parkings les plus proches : Gare de l’Est et Gare du Nord.',
   },
   {
     icone: '🛏️',
     titre: 'Dormir sur place',
-    texte: "Quelques chambres au domaine et plusieurs hôtels à proximité. Dites-nous si vous avez besoin d'un hébergement.",
+    texte: 'Vous venez de loin ? Beaucoup d’hôtels autour des gares du Nord et de l’Est. Dites-nous dans le questionnaire si vous voulez des conseils.',
   },
   {
-    icone: '👗',
+    icone: '🧥',
     titre: 'Dress code',
-    texte: "Chic et décontracté. Pensez à des chaussures confortables : on sera en partie sur l'herbe.",
+    texte: 'Chic et décontracté. C’est en janvier : prévoyez un manteau pour passer du marché au bar.',
   },
   {
     icone: '🎁',
@@ -63,12 +60,12 @@ export const infos = [
   {
     icone: '👶',
     titre: 'Enfants',
-    texte: "Les enfants sont les bienvenus ! Un coin jeux sera installé. Précisez leur nombre et leur âge dans le questionnaire.",
+    texte: 'Les enfants sont les bienvenus au déjeuner. Précisez leur nombre et leur âge dans le questionnaire.',
   },
 ]
 
 export const faq = [
-  { q: 'Jusqu’à quand puis-je répondre au questionnaire ?', r: 'Idéalement avant le 30 avril 2027, pour qu’on puisse caler le traiteur.' },
+  { q: 'Jusqu’à quand puis-je répondre au questionnaire ?', r: 'Idéalement avant le 31 décembre 2026, pour qu’on puisse tout organiser.' },
   { q: 'Je ne suis pas sûr·e de pouvoir venir, je fais quoi ?', r: 'Répondez quand même et dites-le-nous dans le message, vous pourrez nous recontacter plus tard.' },
   { q: 'Puis-je venir accompagné·e ?', r: 'Si votre invitation le mentionne, oui ! Indiquez le nom de la personne dans le questionnaire.' },
   { q: 'Qui contacter le jour J ?', r: 'Nos témoins : Alex au 06 00 00 00 00 ou Sam au 06 00 00 00 00.' },

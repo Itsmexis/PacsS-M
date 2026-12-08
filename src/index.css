@@ -75,7 +75,8 @@ img { max-width: 100%; }
 .hero__title { font-size: clamp(4rem, 13vw, 9rem); font-weight: 400; margin: 0; line-height: 1; }
 .hero__title .amp { color: var(--terracotta); font-style: italic; }
 .hero__subtitle { font: italic 1.6rem var(--serif); color: var(--muted); margin: 1rem 0 .5rem; }
-.hero__date { text-transform: capitalize; letter-spacing: .08em; font-weight: 500; margin-bottom: 2rem; }
+.hero__date::first-letter { text-transform: uppercase; }
+.hero__date { letter-spacing: .08em; font-weight: 500; margin-bottom: 2rem; }
 
 .countdown { display: flex; justify-content: center; gap: clamp(.75rem, 3vw, 2rem); margin-bottom: 2.5rem; }
 .countdown__item { display: flex; flex-direction: column; min-width: 4.5rem; padding: .8rem .5rem; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255, 255, 255, .5); }

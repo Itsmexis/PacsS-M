@@ -7,9 +7,9 @@ const REGIMES = ['Végétarien', 'Végan', 'Sans gluten', 'Sans lactose', 'Halal
 
 const initial = {
   prenom: '', nom: '', email: '', telephone: '',
-  presence: '', adultes: 1, enfants: 0, agesEnfants: '', accompagnants: '',
+  presence: '', moments: '', adultes: 1, enfants: 0, agesEnfants: '', accompagnants: '',
   regimes: [], allergies: '',
-  brunch: '', hebergement: '', transport: '', covoiturage: '',
+  hebergement: '', transport: '', covoiturage: '',
   chanson: '', message: '',
 }
 
@@ -117,6 +117,12 @@ export default function Questionnaire() {
             <>
               <fieldset>
                 <legend>Qui vient ?</legend>
+                <p className="hint">Serez-vous là…</p>
+                <div className="choices">
+                  <Choice name="moments" value="toute la journée" current={data.moments} onChange={set}>Toute la journée</Choice>
+                  <Choice name="moments" value="déjeuner seulement" current={data.moments} onChange={set}>Au déjeuner seulement</Choice>
+                  <Choice name="moments" value="soirée seulement" current={data.moments} onChange={set}>Le soir seulement</Choice>
+                </div>
                 <div className="grid-2">
                   <label>Adultes (vous compris)<input type="number" min="1" max="10" name="adultes" value={data.adultes} onChange={set} /></label>
                   <label>Enfants<input type="number" min="0" max="10" name="enfants" value={data.enfants} onChange={set} /></label>
@@ -145,11 +151,6 @@ export default function Questionnaire() {
 
               <fieldset>
                 <legend>Logistique</legend>
-                <p className="hint">Restez-vous au brunch du lendemain ? *</p>
-                <div className="choices">
-                  <Choice name="brunch" value="oui" current={data.brunch} onChange={set}>Oui</Choice>
-                  <Choice name="brunch" value="non" current={data.brunch} onChange={set}>Non</Choice>
-                </div>
                 <p className="hint">Avez-vous besoin d’un hébergement ? *</p>
                 <div className="choices">
                   <Choice name="hebergement" value="oui" current={data.hebergement} onChange={set}>Oui</Choice>
@@ -159,11 +160,12 @@ export default function Questionnaire() {
                   Comment venez-vous ? *
                   <select name="transport" value={data.transport} onChange={set} required>
                     <option value="">Choisir…</option>
-                    <option>Voiture</option>
-                    <option>Train (besoin d’une navette)</option>
-                    <option>Je cherche un covoiturage</option>
+                    <option>J’habite à Paris / en Île-de-France</option>
+                    <option>Je viens de loin en train</option>
+                    <option>Je viens de loin en avion</option>
+                    <option>Je viens en voiture</option>
                     <option>Je propose des places en covoiturage</option>
-                    <option>Autre</option>
+                    <option>Je cherche un covoiturage</option>
                   </select>
                 </label>
                 {data.transport.startsWith('Je propose') && (

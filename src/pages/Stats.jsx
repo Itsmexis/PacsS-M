@@ -21,6 +21,70 @@ function Tuile({ valeur, label, detail }) {
   )
 }
 
+const COLONNES = ['prenom', 'nom', 'avant1130', 'moitie', 'enfants', 'babysitter', 'huitres', 'allergies']
+
+// Vérifie que la Brigade et la Sheet sont cohérentes, et explique quoi faire sinon
+function Diagnostic({ brutes }) {
+  const [brigade, setBrigade] = useState(undefined) // undefined = en cours
+
+  useEffect(() => {
+    fetch(`${formEndpoint}?action=brigade`)
+      .then((r) => r.text())
+      .then((t) => {
+        try {
+          setBrigade(JSON.parse(t))
+        } catch {
+          setBrigade({ ok: false, error: 'html' })
+        }
+      })
+      .catch(() => setBrigade({ ok: false, error: 'reseau' }))
+  }, [])
+
+  const colonnes = brutes.length ? Object.keys(brutes[0]) : []
+  const manquantes = brutes.length ? COLONNES.filter((c) => !colonnes.includes(c)) : []
+  const ouiSheet = brutes.filter((r) => String(r.avant1130).toLowerCase() === 'oui').length
+
+  let statut, message
+  if (brigade === undefined) {
+    statut = 'attente'
+    message = 'Test en cours…'
+  } else if (manquantes.length) {
+    statut = 'ko'
+    message = (
+      <>
+        La <strong>ligne 1 de la Google Sheet</strong> ne contient pas les bons titres de colonnes. Il manque :{' '}
+        <code>{manquantes.join(', ')}</code>. Colonnes trouvées : <code>{colonnes.join(', ') || 'aucune'}</code>.
+        <br />→ Insère une ligne tout en haut de la Sheet et écris dedans les titres, dans l’ordre des réponses :{' '}
+        <code>{COLONNES.join(' | ')} | envoyeLe</code>.
+      </>
+    )
+  } else if (!brigade.ok && brigade.error === 'unauthorized') {
+    statut = 'ko'
+    message = (
+      <>
+        Le script Google en ligne est une <strong>ancienne version</strong> : il ne connaît pas encore la Brigade.
+        <br />→ Dans Apps Script : <strong>Déployer → Gérer les déploiements → ✏️ (crayon) → Version : « Nouvelle version » → Déployer</strong>.
+      </>
+    )
+  } else if (!brigade.ok) {
+    statut = 'ko'
+    message = <>Le script Google renvoie une erreur. → Dans Apps Script, lance ▶ Exécuter et regarde le journal.</>
+  } else if (brigade.membres.length === 0 && ouiSheet > 0) {
+    statut = 'ko'
+    message = <>La Sheet contient {ouiSheet} « oui », mais le script n’en voit aucun. → Recolle le dernier code du script, puis déploie une <strong>Nouvelle version</strong>.</>
+  } else {
+    statut = 'ok'
+    message = <>Tout fonctionne : {brigade.membres.length} membre(s) affiché(s) sur le site.</>
+  }
+
+  return (
+    <div className={`diagnostic diagnostic--${statut}`}>
+      <strong>{statut === 'ok' ? '✅' : statut === 'ko' ? '⚠️' : '⏳'} Brigade de 11h</strong>
+      <p>{message}</p>
+    </div>
+  )
+}
+
 const OuiNon = ({ v }) => (String(v).toLowerCase() === 'oui' ? '✓' : v ? '—' : '')
 
 export default function Stats() {
@@ -52,7 +116,7 @@ export default function Stats() {
         return setState({ status: 'unauthorized' })
       }
       localStorage.setItem(STORAGE, k)
-      setState({ status: 'ok', stats: computeStats(json.reponses), maj: new Date() })
+      setState({ status: 'ok', stats: computeStats(json.reponses), brutes: json.reponses, maj: new Date() })
     } catch (err) {
       console.error(err)
       setState({ status: 'error', raison: 'inconnue' })
@@ -106,6 +170,8 @@ export default function Stats() {
       }
       maj={state.maj}
     >
+      <Diagnostic key={state.maj.getTime()} brutes={state.brutes} />
+
       <div className="stats">
         <Tuile valeur={s.foyers} label="réponses" detail={s.doublons ? `${s.doublons} doublon(s) ignoré(s)` : 'foyers'} />
         <Tuile valeur={s.adultes + s.enfants} label="personnes" detail={`${s.adultes} adultes · ${s.enfants} enfants`} />

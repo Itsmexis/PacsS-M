@@ -431,3 +431,12 @@ img { max-width: 100%; }
   position: absolute; left: .5rem; bottom: .5rem; font-size: .78rem; font-weight: 600; color: #fff;
   background: rgba(0, 0, 0, .45); padding: .25rem .6rem; border-radius: 999px; backdrop-filter: blur(4px);
 }
+
+/* 404 */
+.perdu { text-align: center; padding-top: 2rem; }
+.perdu__emoji { display: inline-block; font-size: 4.5rem; animation: perdu-glisse 2.8s ease-in-out infinite; }
+.perdu__texte { color: var(--muted); margin-bottom: 2rem; }
+@keyframes perdu-glisse { 0%, 100% { transform: translateX(-30px) rotate(-6deg); } 50% { transform: translateX(30px) rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { .perdu__emoji { animation: none; } }
+.chargement { min-height: 70vh; }
+.lieu-attente { min-height: 640px; background: var(--sand); }

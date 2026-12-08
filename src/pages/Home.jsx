@@ -9,16 +9,17 @@ import PhotoMairie from '../components/PhotoMairie.jsx'
 import Collage from '../components/Collage.jsx'
 import Brigade from '../components/Brigade.jsx'
 import Programme from '../components/Programme.jsx'
-import Lieu from '../components/Lieu.jsx'
+import Lieu from '../components/LieuLazy.jsx'
 import PlanMarche from '../components/PlanMarche.jsx'
 import Infos from '../components/Infos.jsx'
 import RsvpCta from '../components/RsvpCta.jsx'
 
-export default function Home() {
+export default function Home({ section }) {
   const { state } = useLocation()
+  const cible = state?.scrollTo ?? section
   useEffect(() => {
-    if (state?.scrollTo) setTimeout(() => scrollToId(state.scrollTo), 50)
-  }, [state])
+    if (cible) setTimeout(() => scrollToId(cible), 150)
+  }, [cible])
 
   return (
     <>

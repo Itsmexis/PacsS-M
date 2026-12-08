@@ -8,10 +8,10 @@ export const couple = {
   // Début et fin de la fête (heure de Paris : +01:00 en hiver)
   date: '2027-01-16T11:00:00+01:00',
   fin: '2027-01-17T02:00:00+01:00',
-  accroche: 'On se pacse — et on veut fêter ça avec vous.',
+  accroche: 'On s’est pacsés ! Maintenant, on fête ça avec vous.',
   intro:
     // Un retour à la ligne (\n) = une nouvelle ligne sur le site
-    "Après quelques années à partager le même canapé, on officialise.\nPas de grande cérémonie, juste une belle journée entourés des gens qu'on aime.\nVenez comme vous êtes, repartez avec de beaux souvenirs.",
+    "Après quelques années à partager le même canapé, c’est officiel.\nPas de grande cérémonie, juste une belle journée entourés des gens qu'on aime.\nVenez comme vous êtes, repartez avec de beaux souvenirs.",
 }
 
 // Date limite de réponse au questionnaire

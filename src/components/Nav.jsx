@@ -4,6 +4,7 @@ import { couple } from '../config.js'
 import { scrollToId } from '../utils.js'
 
 const sections = [
+  { id: 'essentiels', label: 'L’essentiel' },
   { id: 'programme', label: 'Programme' },
   { id: 'lieu', label: 'Accès' },
   { id: 'plan', label: 'Plan' },

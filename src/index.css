@@ -115,7 +115,7 @@ img { max-width: 100%; }
 }
 
 /* Cards */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; }
 .card__icon { font-size: 2rem; display: block; margin-bottom: .75rem; }
 .card p { color: var(--muted); margin: 0; }
@@ -288,3 +288,20 @@ img { max-width: 100%; }
   text-align: left; padding: .6rem .8rem; border-radius: 8px; cursor: pointer;
 }
 .agenda__menu a:hover, .agenda__menu button:hover { background: var(--cream); }
+
+/* L'essentiel */
+.essentiels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+.essentiel {
+  position: relative; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--terracotta);
+  border-radius: var(--radius); padding: 2rem 1.75rem;
+}
+.essentiel:nth-child(2) { border-top-color: var(--sage); }
+.essentiel:nth-child(3) { border-top-color: #7b5cd6; }
+.essentiel__num { position: absolute; top: 1.25rem; right: 1.5rem; font: 600 1.1rem var(--serif); color: var(--line); }
+.essentiel__icone { font-size: 2.2rem; display: block; margin-bottom: .75rem; }
+.essentiel h3 { font-size: 1.6rem; }
+.essentiel p { color: var(--muted); margin: 0; }
+@media (max-width: 900px) { .essentiels { grid-template-columns: 1fr; } }
+.question { margin-bottom: 1.25rem; }
+.question .choices { margin-bottom: 0; }
+.hint--sub { font-weight: 400; color: var(--muted); margin-top: -.35rem; }

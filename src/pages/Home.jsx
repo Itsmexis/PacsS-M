@@ -4,6 +4,7 @@ import { couple } from '../config.js'
 import { scrollToId } from '../utils.js'
 import Hero from '../components/Hero.jsx'
 import Section from '../components/Section.jsx'
+import Essentiels from '../components/Essentiels.jsx'
 import Programme from '../components/Programme.jsx'
 import Lieu from '../components/Lieu.jsx'
 import PlanMarche from '../components/PlanMarche.jsx'
@@ -23,6 +24,7 @@ export default function Home() {
       <Section id="intro" alt>
         <p className="intro">{couple.intro}</p>
       </Section>
+      <Essentiels />
       <Programme />
       <Lieu />
       <PlanMarche />

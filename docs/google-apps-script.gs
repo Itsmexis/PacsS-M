@@ -2,7 +2,8 @@
  * Reçoit les réponses du questionnaire (doPost) et alimente la page /#/stats (doGet).
  *
  * MISE À JOUR d'un script déjà déployé :
- * (Au premier déploiement avec le mur photos, Google redemande l'autorisation d'accéder à Drive : accepte.)
+ * 0. Après avoir collé le code : choisis la fonction « autoriser » en haut de l'éditeur → ▶ Exécuter
+ *    → accepte l'accès à Google Drive (« Paramètres avancés → Accéder à… » si Google avertit).
  * 1. Dans la Google Sheet → Extensions → Apps Script : remplace tout le code par celui-ci
  * 2. Change STATS_KEY ci-dessous (c'est le mot de passe de la page stats)
  * 3. Enregistre, puis Déployer → Gérer les déploiements → ✏️ (crayon) → Version : « Nouvelle version » → Déployer
@@ -12,6 +13,19 @@ const STATS_KEY = 'change-moi'
 
 // Dossier Google Drive du mur photos
 const DOSSIER_PHOTOS = '1GIsEQBE9IbVR0vKqWGYTrsMFr5m0CoB7'
+
+/**
+ * À lancer UNE FOIS depuis l'éditeur (menu déroulant en haut → « autoriser » → ▶ Exécuter).
+ * Déclenche l'autorisation Google Drive et vérifie que le dossier photos est accessible.
+ * (Ne lance pas doPost / doGet depuis l'éditeur : elles ne marchent qu'appelées par le site.)
+ */
+function autoriser() {
+  const dossier = DriveApp.getFolderById(DOSSIER_PHOTOS)
+  const feuille = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]
+  Logger.log('✅ Dossier photos : « ' + dossier.getName() + ' » (' + listerPhotos().length + ' photo(s))')
+  Logger.log('✅ Feuille réponses : « ' + feuille.getName() + ' » (' + Math.max(0, feuille.getLastRow() - 1) + ' réponse(s))')
+  Logger.log('✅ Brigade de 11h : ' + brigade().length + ' membre(s)')
+}
 
 function doPost(e) {
   if (e.parameter.action === 'photo') return ajouterPhoto(e.parameter)

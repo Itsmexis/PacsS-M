@@ -163,7 +163,7 @@ img { max-width: 100%; }
 /* Cards */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; }
-.card__icon { font-size: 2rem; display: block; margin-bottom: .75rem; }
+.card__icon { display: block; color: var(--accent); margin-bottom: .9rem; }
 .card p { color: var(--muted); margin: 0; }
 
 /* CTA */
@@ -341,7 +341,7 @@ img { max-width: 100%; }
 }
 .essentiel:nth-child(2) { border-top-color: var(--primaire); }
 .essentiel:nth-child(3) { border-top-color: #7b5cd6; }
-.essentiel__icone { font-size: 2.2rem; display: block; margin-bottom: .75rem; }
+.essentiel__icone { display: block; color: var(--accent); margin-bottom: .9rem; }
 .essentiel h3 { font-size: 1.6rem; }
 .essentiel p { color: var(--muted); margin: 0; }
 @media (max-width: 900px) { .essentiels { grid-template-columns: 1fr; } }

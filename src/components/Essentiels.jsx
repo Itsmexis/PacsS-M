@@ -1,5 +1,6 @@
 import { essentiels } from '../config.js'
 import Section from './Section.jsx'
+import Icone from './Icone.jsx'
 
 export default function Essentiels() {
   return (
@@ -7,7 +8,7 @@ export default function Essentiels() {
       <div className="essentiels">
         {essentiels.map((e) => (
           <article key={e.titre} className="essentiel">
-            <span className="essentiel__icone" aria-hidden>{e.icone}</span>
+            <Icone nom={e.icone} className="essentiel__icone" />
             <h3>{e.titre}</h3>
             <p>{e.texte}</p>
           </article>

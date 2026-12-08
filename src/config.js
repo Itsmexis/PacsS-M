@@ -27,17 +27,17 @@ export const programme = [
 // Les 3 infos à ne pas rater (affichées en haut de page)
 export const essentiels = [
   {
-    icone: '⏰',
+    icone: 'horloge',
     titre: 'Mode happening : 11h, 11h30 max',
     texte: 'Les tables ne se réservent pas au marché, c’est interdit. Alors on fait ça en happening : on a besoin d’un maximum de monde dès 11h, au plus tard 11h30, pour occuper les tables. Les autres nous rejoindront au fil de la journée.',
   },
   {
-    icone: '⛷️',
+    icone: 'ski',
     titre: 'Thème après-ski',
     texte: 'Le marché est couvert mais pas chauffé : il fait froid ! Le thème après-ski, c’est à la fois le dress code et notre conseil pour rester au chaud tout l’après-midi. Doudoune, bonnet, moon boots, combi de ski : tout est permis.',
   },
   {
-    icone: '🧸',
+    icone: 'enfants',
     titre: 'Enfants bienvenus, babysitters prévues',
     texte: 'Amenez-les, avec plaisir ! Des babysitters s’en occupent à une table rien qu’à eux, à l’intérieur de l’Italien, avec des lasagnes. Il y fait un peu plus chaud et le lieu est clos, donc c’est sûr. Indiquez-les dans le questionnaire pour qu’on prévoie le bon nombre de babysitters.',
   },
@@ -54,12 +54,12 @@ export const lieu = {
 
 export const infos = [
   {
-    icone: '🚗',
+    icone: 'voiture',
     titre: 'En voiture',
     texte: 'Franchement, évitez : le stationnement est compliqué et on va trinquer. Parkings les plus proches : Gare de l’Est et Gare du Nord.',
   },
   {
-    icone: '🎁',
+    icone: 'cadeau',
     titre: 'Cadeaux',
     texte: 'On ne veut pas de cadeaux. Votre présence suffit !',
   },
@@ -80,7 +80,7 @@ export const formEndpoint = import.meta.env.VITE_FORM_ENDPOINT || ''
 // Plan interactif du marché (src/assets/plan-marche.webp, 1370×2000)
 // x / y = centre du point sur l'image, en % ; w / h = taille de la zone cliquable, en %
 export const planSpots = [
-  { id: 'tables', groupe: 'principal', couleur: '#e4572e', icone: '🪑', titre: 'Nos tables', detail: 'Espace de convivialité, partie haute',
+  { id: 'tables', groupe: 'principal', couleur: '#c2511b', icone: '🪑', titre: 'Nos tables', detail: 'Espace de convivialité, partie haute',
     description: 'Notre QG toute la journée. Tables non réservables : arrivez entre 11h et 11h30 pour nous aider à les tenir !', x: 29.9, y: 46.5, w: 13.2, h: 15.2, forme: 'rect' },
   { id: 'vin', groupe: 'principal', couleur: '#8c1c3a', icone: '🍷', titre: 'Vin', detail: 'Vitis Vinifera',
     description: 'Le caviste du marché, juste à côté de nos tables.', x: 42.8, y: 43.9, w: 9, h: 6.2 },

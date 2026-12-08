@@ -73,7 +73,7 @@ export default function Questionnaire() {
           <p className="eyebrow">Merci {data.prenom} !</p>
           <h1 className="section__title">On a hâte de vous voir ⛷️</h1>
           <p>
-            {`C’est noté. Rendez-vous le ${formatDate(couple.date)}${data.avant1130 === 'oui' ? ', entre 11h et 11h30' : ''}. N’oubliez pas votre tenue après-ski !`}
+            {`C’est noté. Rendez-vous le ${formatDate(couple.date)}${data.avant1130 === 'oui' ? ', entre 11h et 11h30' : ''}. N’oubliez pas votre tenue Après-ski Folie Douce !`}
           </p>
           {data.avant1130 === 'oui' && <BrigadeBadge prenom={data.prenom.trim()} />}
           <Link to="/" className="btn">Retour à l’accueil</Link>

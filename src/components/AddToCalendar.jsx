@@ -6,8 +6,8 @@ const site = 'https://sm.de-wit.fr'
 const description = [
   'On s’est pacsés, on fête ça avec vous !',
   '',
-  '⏰ Mode happening : les tables ne se réservent pas, soyez là entre 11h et 11h30.',
-  '⛷️ Thème après-ski : le marché n’est pas chauffé, prévoyez doudoune, bonnet et moon boots.',
+  '⏰ Mode happening : les tables ne se réservent pas, soyez là dès 11h.',
+  '⛷️ Thème Après-ski Folie Douce : le marché n’est pas chauffé, sortez doudoune, bonnet et moon boots. Surprenez-nous !',
   '🧸 Enfants bienvenus : babysitters à la table de l’Italien.',
   '',
   `🗺️ Plan du marché : ${site}/#/plan`,

@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { useBrigade } from '../useBrigade.js'
 import Section from './Section.jsx'
 
@@ -24,7 +23,6 @@ export default function Brigade() {
         ) : (
           <p className="brigade__vide">Personne encore… Soyez le ou la premier·e !</p>
         )}
-        <Link to="/questionnaire" className="btn btn--outline">Rejoindre la brigade</Link>
       </div>
     </Section>
   )

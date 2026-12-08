@@ -457,3 +457,5 @@ img { max-width: 100%; }
 .diagnostic code { background: var(--sand); padding: .1rem .35rem; border-radius: 4px; font-size: .85em; }
 .diagnostic--ko { border-color: #e7b9a6; background: #fdf3ee; }
 .diagnostic--ok { border-color: #c9d4c1; background: #f4f7f1; }
+.essentiel__lien { margin-top: 1.25rem; }
+.essentiel { display: flex; flex-direction: column; align-items: flex-start; }
